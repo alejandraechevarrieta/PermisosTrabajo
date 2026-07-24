@@ -1,7 +1,21 @@
+using Microsoft.EntityFrameworkCore;
+using PermisosTrabajo.Data;
+using PermisosTrabajo.Services;
+using PermisosTrabajo.Interfaces;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+// Add DbContext
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Register Services
+builder.Services.AddScoped<IObraService, ObraService>();
+builder.Services.AddScoped<ITareaService, TareaService>();
+builder.Services.AddScoped<IPermisoTrabajoService, PermisoTrabajoService>();
 
 var app = builder.Build();
 

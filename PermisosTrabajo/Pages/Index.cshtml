@@ -209,56 +209,30 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>PT-000124</td>
-                  <td>ET Luján de Cuyo</td>
-                  <td>Patio Norte</td>
-                  <td>Contratista Ejemplo S.A.</td>
-                  <td>Mantenimiento de tablero y consignación</td>
-                  <td><span class="state s-exec">En ejecución</span></td>
-                  <td>06/06/2026</td>
-                  <td><button class="btn small jump" data-target="permiso">Abrir</button></td>
-                </tr>
-                <tr>
-                  <td>PT-000123</td>
-                  <td>ET Luján de Cuyo</td>
-                  <td>Cabina 2</td>
-                  <td>Montajes Cuyo</td>
-                  <td>Inspección de estructura y altura</td>
-                  <td><span class="state s-close">Cerrado</span></td>
-                  <td>05/06/2026</td>
-                  <td><button class="btn small secondary jump" data-target="permiso">Ver</button></td>
-                </tr>
-                <tr>
-                  <td>PT-000122</td>
-                  <td>ET Luján de Cuyo</td>
-                  <td>Depósito</td>
-                  <td>Logística Andina</td>
-                  <td>Izaje menor y revisión de aparejos</td>
-                  <td><span class="state s-draft">Borrador</span></td>
-                  <td>05/06/2026</td>
-                  <td><button class="btn small jump" data-target="permiso">Continuar</button></td>
-                </tr>
-                <tr>
-                  <td>PT-000121</td>
-                  <td>ET Cruz de Piedra</td>
-                  <td>Subsuelo</td>
-                  <td>Servicios Industriales</td>
-                  <td>Ingreso a cámara e inspección</td>
-                  <td><span class="state s-obs">Observación</span></td>
-                  <td>04/06/2026</td>
-                  <td><button class="btn small secondary jump" data-target="ats">Ir ATS</button></td>
-                </tr>
-                <tr>
-                  <td>PT-000120</td>
-                  <td>Parque Solar</td>
-                  <td>Lateral Oeste</td>
-                  <td>ExcavaMza</td>
-                  <td>Cateo previo y marcación de interferencias</td>
-                  <td><span class="state s-close">Cerrado</span></td>
-                  <td>03/06/2026</td>
-                  <td><button class="btn small secondary jump" data-target="anexo1">Anexo I</button></td>
-                </tr>
+                @if (Model.Permisos != null && Model.Permisos.Any())
+                {
+                    @foreach (var permiso in Model.Permisos)
+                    {
+                        <tr>
+                          <td>PT-@permiso.Id.ToString("D6")</td>
+                          <td>@permiso.NombreObra</td>
+                          <td>@permiso.NombreSector</td>
+                          <td>@permiso.NombreContratista</td>
+                          <td>@permiso.NombreTarea</td>
+                          <td><span class="state s-draft">@permiso.Estado</span></td>
+                          <td>@permiso.Fecha.ToString("dd/MM/yyyy")</td>
+                          <td><button class="btn small jump" data-target="permiso">Abrir</button></td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                      <td colspan="8" style="text-align: center; padding: 20px; color: var(--muted);">
+                        No hay permisos registrados
+                      </td>
+                    </tr>
+                }
               </tbody>
             </table>
           </div>
@@ -307,10 +281,30 @@
                 <tr><th>Sel.</th><th>Código</th><th>Tarea planificada</th><th>Obra / frente</th><th>Sector</th><th>Contratista</th><th>Riesgo principal</th><th>Planificada</th></tr>
               </thead>
               <tbody>
-                <tr><td><input type="checkbox" checked></td><td>OT-7781</td><td>Mantenimiento de tablero y bloqueo de energía</td><td>ET Luján</td><td>Patio Norte</td><td>Contratista Ejemplo S.A.</td><td>Bloqueo / Tensión</td><td>Hoy 08:00</td></tr>
-                <tr><td><input type="checkbox"></td><td>OT-7782</td><td>Inspección de estructura y puntos de anclaje</td><td>ET Luján</td><td>Cabina 2</td><td>Montajes Cuyo</td><td>Altura</td><td>Hoy 09:00</td></tr>
-                <tr><td><input type="checkbox" checked></td><td>OT-7783</td><td>Revisión de aparejos y maniobra de izaje menor</td><td>ET Luján</td><td>Depósito</td><td>Logística Andina</td><td>Izaje</td><td>Hoy 10:00</td></tr>
-                <tr><td><input type="checkbox"></td><td>OT-7784</td><td>Ingreso controlado a cámara para inspección</td><td>ET Luján</td><td>Subsuelo</td><td>Servicios Industriales</td><td>Espacio confinado</td><td>Hoy 11:30</td></tr>
+                @if (Model.Tareas != null && Model.Tareas.Any())
+                {
+                    @foreach (var tarea in Model.Tareas)
+                    {
+                        <tr>
+                          <td><input type="checkbox"></td>
+                          <td>@tarea.Codigo</td>
+                          <td>@tarea.Nombre</td>
+                          <td>@tarea.Obra</td>
+                          <td>@tarea.Sector</td>
+                          <td>@tarea.Contratista</td>
+                          <td>@tarea.Riesgo</td>
+                          <td>@tarea.FechaPlanificada.ToString("dd/MM/yyyy HH:mm")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                      <td colspan="8" style="text-align: center; padding: 20px; color: var(--muted);">
+                        No hay tareas planificadas
+                      </td>
+                    </tr>
+                }
               </tbody>
             </table>
           </div>

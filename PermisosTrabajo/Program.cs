@@ -1,16 +1,7 @@
-using PermisosTrabajo.Application;
-using PermisosTrabajo.Infrastructure;
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
-
-// Registrar servicios de infraestructura (Entity Framework, DbContext)
-builder.Services.AddInfrastructure(builder.Configuration);
-
-// Registrar servicios de aplicación
-builder.Services.AddApplication();
 
 var app = builder.Build();
 
@@ -23,12 +14,13 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
 
 app.UseRouting();
 
 app.UseAuthorization();
 
-app.MapRazorPages();
+app.MapStaticAssets();
+app.MapRazorPages()
+   .WithStaticAssets();
 
 app.Run();

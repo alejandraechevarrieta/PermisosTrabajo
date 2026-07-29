@@ -16,6 +16,8 @@ public class AppDbContext : DbContext
     public DbSet<Sector> Sectores { get; set; }
     public DbSet<Contratista> Contratistas { get; set; }
     public DbSet<Riesgo> Riesgos { get; set; }
+    public DbSet<AnexoESOCategorias> AnexoESOCategorias { get; set; }
+    public DbSet<AnexoESOItem> AnexoESOItems { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

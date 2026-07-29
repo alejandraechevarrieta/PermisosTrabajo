@@ -70,8 +70,15 @@ namespace PermisosTrabajo.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("ATS")
+                        .HasColumnType("bit");
+
                     b.Property<int>("ContratistaId")
                         .HasColumnType("int");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("EstadoId")
                         .HasColumnType("int");
@@ -79,8 +86,15 @@ namespace PermisosTrabajo.Migrations
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("NLicencia")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("ObraId")
                         .HasColumnType("int");
+
+                    b.Property<bool>("ProcedimientoA")
+                        .HasColumnType("bit");
 
                     b.Property<int>("SectorId")
                         .HasColumnType("int");
@@ -190,6 +204,60 @@ namespace PermisosTrabajo.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Tareas");
+                });
+
+            modelBuilder.Entity("PermisosTrabajo.Models.AnexoESOCategorias", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Icono")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Orden")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AnexoESOCategorias");
+                });
+
+            modelBuilder.Entity("PermisosTrabajo.Models.AnexoESOItem", b =>
+                {
+                    b.Property<int>("CategoriaEsoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Orden")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoriaEsoId");
+
+                    b.ToTable("AnexoESOItem");
+
+                    b.HasOne("PermisosTrabajo.Models.AnexoESOCategorias", null)
+                        .WithMany()
+                        .HasForeignKey("CategoriaEsoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

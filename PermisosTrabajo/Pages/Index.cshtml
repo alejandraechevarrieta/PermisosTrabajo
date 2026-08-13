@@ -6,671 +6,876 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Permisos de Trabajo - Alta Fidelidad</title>
-  <style>
-    :root{
-      --bg:#eef4fb;
-      --bg2:#f7fbff;
-      --card:#ffffff;
-      --line:#d3deea;
-      --line-dark:#9fb4c8;
-      --text:#1e293b;
-      --muted:#64748b;
-      --blue:#0f75bc;
-      --blue-dark:#0d5f99;
-      --blue-soft:#eef6ff;
-      --green-soft:#dfead5;
-      --shadow:0 12px 30px rgba(15,23,42,.08);
-      --radius:18px;
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:var(--text);background:linear-gradient(180deg,var(--bg2),var(--bg));}
-    body{padding:24px}
-    .shell{max-width:1580px;margin:0 auto}
-    .hero{background:linear-gradient(135deg,var(--blue-dark),var(--blue));padding:26px 28px;border-radius:24px;color:#fff;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
-    .hero h1{margin:0 0 8px;font-size:34px;line-height:1.05}
-    .hero p{margin:0;max-width:980px;color:rgba(255,255,255,.92);line-height:1.5}
-    .hero-badges{display:flex;gap:10px;flex-wrap:wrap;align-content:flex-start}
-    .badge{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:700}
-
-    .tabs{position:sticky;top:12px;z-index:30;display:flex;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);margin-bottom:18px}
-    .tab-btn{padding:12px 16px;border:none;border-radius:12px;background:transparent;color:var(--blue-dark);font-weight:800;cursor:pointer;transition:.2s}
-    .tab-btn:hover{background:#eef6ff}
-    .tab-btn.active{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;box-shadow:0 8px 18px rgba(15,117,188,.20)}
-
-    .view{display:none;animation:fade .2s ease}
-    .view.active{display:block}
-    @@keyframes fade{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-
-    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-    .head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center}
-    .head h2,.head h3{margin:0}
-    .body{padding:18px}
-    .subtle{color:var(--muted);font-size:14px}
-    .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--blue-soft);border:1px solid #c9ddf5;color:var(--blue-dark);font-size:12px;font-weight:800}
-
-    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
-    .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
-    .kpi .l{font-size:12px;text-transform:uppercase;color:var(--muted);font-weight:700;letter-spacing:.8px}
-    .kpi .v{font-size:26px;font-weight:900;margin-top:6px}
-
-    .toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-    .toolbar .left,.toolbar .right{display:flex;gap:10px;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(15,117,188,.20);text-decoration:none}
-    .btn.secondary{background:#fff;color:var(--blue-dark);border:1px solid var(--line);box-shadow:none}
-    .btn.soft{background:var(--blue-soft);color:var(--blue-dark);box-shadow:none}
-    .btn.small{padding:8px 12px;border-radius:10px;font-size:13px}
-
-    input[type=text],input[type=date],input[type=time],input[type=password],select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text);outline:none}
-    textarea{min-height:88px;resize:vertical}
-    .field{display:flex;flex-direction:column;gap:6px}
-    .field label{font-size:13px;font-weight:800;color:#334155}
-    .grid{display:grid;gap:16px}
-    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-
-    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px}
-    table{width:100%;border-collapse:collapse;background:#fff}
-    th,td{padding:10px 12px;border:1px solid #e2e8f0;font-size:14px;vertical-align:top}
-    th{background:#f7fafc;color:#334155;text-align:left}
-    .state{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;display:inline-block}
-    .s-draft{background:#eff6ff;color:#1d4ed8}
-    .s-exec{background:#ecfdf5;color:#047857}
-    .s-close{background:#f1f5f9;color:#334155}
-    .s-obs{background:#fff7ed;color:#c2410c}
-
-    .quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-    .qa{padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#fff,#f8fbff)}
-    .qa h4{margin:0 0 8px}
-    .qa p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.45}
-
-    .excel{border-radius:18px;overflow:hidden;border:1px solid var(--line-dark);box-shadow:var(--shadow);background:#fff}
-    .section-bar{background:var(--blue);color:#fff;text-align:center;font-weight:900;text-transform:uppercase;letter-spacing:.4px;padding:12px 10px;font-size:16px;border-top:2px solid #0a4f81;border-bottom:2px solid #0a4f81}
-    .excel-table{width:100%;border-collapse:collapse;table-layout:fixed}
-    .excel-table td,.excel-table th{border:1px solid #333;padding:8px;background:#fff}
-    .excel-table .gray{background:#f1f3f5}
-    .excel-table .head-cell{font-weight:900;background:#f0f2f4}
-    .excel-table .blue-label{background:var(--blue);color:#fff;text-align:center;font-weight:900;text-transform:uppercase}
-    .checkbox{display:inline-flex;width:18px;height:18px;border:2px solid #b1bac4;border-radius:3px;background:#fff;vertical-align:middle}
-    .checkbox.checked{background:linear-gradient(180deg,#179257,#0c7b45);border-color:#0c7b45;position:relative}
-    .checkbox.checked::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:900}
-
-    .eso-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
-    .eso-card{border-right:1px solid #333;border-bottom:1px solid #333}
-    .eso-card:nth-child(3n){border-right:none}
-    .eso-head{background:var(--green-soft);padding:10px;font-weight:900;text-align:center;border-bottom:1px solid #333;position:relative}
-    .eso-head .icon{position:absolute;right:10px;top:8px;opacity:.6;font-size:20px}
-    .eso-q{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;min-height:54px;padding:10px;border-bottom:1px solid #333}
-    .eso-q:last-child{border-bottom:none}
-
-    .participants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .person-card{padding:14px;border:1px solid var(--line);border-radius:16px;background:#fbfdff}
-    .person-actions,.person-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
-    .hint{font-size:12px;color:var(--muted)}
-    .ats-columns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #333;border-top:none}
-    .ats-col{border-right:1px solid #333;background:#fff}
-    .ats-col:last-child{border-right:none}
-    .ats-item{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid #333;min-height:38px}
-    .ats-item:last-child{border-bottom:none}
-   
-            /* ===========================
-               MODAL
-            =========================== */
-
-            .modal-backdrop {
-                position: fixed;
-                inset: 0;
-                display: none;
-                justify-content: center;
-                align-items: center;
-                padding: 20px;
-                background: rgba(0,0,0,.45);
-                z-index: 9999;
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Web · Permisos de Trabajo</title>
+    <style>
+            :root {
+                --blue: #0f75bc;
+                --blue-dark: #0d5f99;
+                --blue-2: #0b78b8;
+                --bg: #eef4fb;
+                --bg2: #f7fbff;
+                --card: #ffffff;
+                --line: #111;
+                --line-soft: #d3deea;
+                --text: #111827;
+                --muted: #64748b;
+                --green-soft: #dfead5;
+                --shadow: 0 12px 30px rgba(15,23,42,.09);
             }
 
-                .modal-backdrop.show {
-                    display: flex;
+            * {
+                box-sizing: border-box
+            }
+
+            body {
+                margin: 0;
+                padding: 22px;
+                font-family: "Segoe UI",Arial,Helvetica,sans-serif;
+                color: var(--text);
+                background: linear-gradient(180deg,var(--bg2),var(--bg));
+            }
+
+            .app {
+                max-width: 1580px;
+                margin: 0 auto
+            }
+
+            .hero {
+                background: linear-gradient(135deg,var(--blue-dark),var(--blue));
+                color: white;
+                border-radius: 24px;
+                padding: 24px 28px;
+                box-shadow: var(--shadow);
+                display: flex;
+                justify-content: space-between;
+                gap: 18px;
+                align-items: flex-start;
+                margin-bottom: 16px;
+            }
+
+                .hero h1 {
+                    margin: 0 0 8px;
+                    font-size: 32px;
+                    line-height: 1.1
                 }
 
-            .modal {
-                width: min(1100px,95vw);
-                max-height: 90vh;
-                overflow-y: auto;
-                background: #fff;
-                border-radius: 18px;
-                box-shadow: 0 20px 60px rgba(0,0,0,.30);
-                position: relative;
-                animation: modalShow .25s ease;
+                .hero p {
+                    margin: 0;
+                    color: rgba(255,255,255,.92);
+                    max-width: 980px;
+                    line-height: 1.45
+                }
+
+            .hero-badges {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: flex-end
             }
 
-            @@keyframes modalShow {
+            .badge {
+                background: rgba(255,255,255,.16);
+                border: 1px solid rgba(255,255,255,.2);
+                padding: 9px 13px;
+                border-radius: 999px;
+                font-weight: 800;
+                font-size: 13px;
+                white-space: nowrap
+            }
+
+            .tabs {
+                position: sticky;
+                top: 10px;
+                z-index: 50;
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                background: #fff;
+                border: 1px solid var(--line-soft);
+                border-radius: 18px;
+                padding: 10px;
+                box-shadow: var(--shadow);
+                margin-bottom: 16px
+            }
+
+            .tab-btn {
+                border: none;
+                background: transparent;
+                color: var(--blue-dark);
+                padding: 11px 14px;
+                border-radius: 12px;
+                font-weight: 900;
+                cursor: pointer;
+                transition: .18s
+            }
+
+                .tab-btn:hover {
+                    background: #eef6ff
+                }
+
+                .tab-btn.active {
+                    background: linear-gradient(135deg,var(--blue),var(--blue-dark));
+                    color: #fff;
+                    box-shadow: 0 7px 17px rgba(15,117,188,.22)
+                }
+
+            .view {
+                display: none;
+                animation: fade .2s ease
+            }
+
+                .view.active {
+                    display: block
+                }
+
+            @@keyframes fade {
                 from {
-                    opacity: 0;
-                    transform: translateY(-20px) scale(.98);
+                    opacity: .45;
+                    transform: translateY(6px)
                 }
 
                 to {
                     opacity: 1;
-                    transform: translateY(0) scale(1);
+                    transform: translateY(0)
                 }
             }
 
-            .m-head {
+            .card {
+                background: #fff;
+                border: 1px solid var(--line-soft);
+                border-radius: 18px;
+                box-shadow: var(--shadow);
+                overflow: hidden;
+                margin-bottom: 16px
+            }
+
+            .head {
+                padding: 16px 18px;
+                border-bottom: 1px solid var(--line-soft);
                 display: flex;
                 justify-content: space-between;
+                gap: 16px;
+                align-items: center
+            }
+
+                .head h2, .head h3 {
+                    margin: 0
+                }
+
+            .body {
+                padding: 18px
+            }
+
+            .subtle {
+                color: var(--muted);
+                font-size: 14px
+            }
+
+            .pill {
+                display: inline-flex;
                 align-items: center;
-                padding: 18px 24px;
-                border-bottom: 1px solid #e5e7eb;
+                gap: 8px;
+                padding: 7px 11px;
+                border-radius: 999px;
+                background: #eef6ff;
+                border: 1px solid #c9ddf5;
+                color: var(--blue-dark);
+                font-size: 12px;
+                font-weight: 900;
+                white-space: nowrap
             }
 
-            .m-title {
-                font-size: 22px;
-                font-weight: 700;
-            }
-
-            .close-x {
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 10px 14px;
+                border-radius: 12px;
                 border: none;
-                background: none;
+                background: linear-gradient(135deg,var(--blue),var(--blue-dark));
+                color: #fff;
+                font-weight: 900;
                 cursor: pointer;
-                font-size: 28px;
-                color: #666;
+                text-decoration: none;
+                box-shadow: 0 8px 18px rgba(15,117,188,.18)
             }
 
-            .m-body {
-                padding: 24px;
-            }
+                .btn.secondary {
+                    background: #fff;
+                    color: var(--blue-dark);
+                    border: 1px solid var(--line-soft);
+                    box-shadow: none
+                }
 
-            .m-footer {
+                .btn.soft {
+                    background: #eef6ff;
+                    color: var(--blue-dark);
+                    box-shadow: none
+                }
+
+                .btn.small {
+                    padding: 7px 10px;
+                    border-radius: 9px;
+                    font-size: 12px
+                }
+
+            .toolbar {
                 display: flex;
-                justify-content: flex-end;
-                gap: 10px;
-                padding: 20px 24px;
-                border-top: 1px solid #e5e7eb;
+                justify-content: space-between;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin-bottom: 14px
             }
 
-            body.modal-open {
-                overflow: hidden;
+                .toolbar .left, .toolbar .right {
+                    display: flex;
+                    gap: 10px;
+                    flex-wrap: wrap
+                }
+
+            .kpis {
+                display: grid;
+                grid-template-columns: repeat(4,minmax(0,1fr));
+                gap: 14px;
+                margin-bottom: 16px
             }
 
-            .pt-modal {
-                width: min(1100px,95vw);
-                max-height: 90vh;
-                overflow-y: auto;
-                background: #fff !important;
-                opacity: 1 !important;
-                visibility: visible !important;
+            .kpi {
+                background: #fff;
+                border: 1px solid var(--line-soft);
+                border-radius: 16px;
+                padding: 16px;
+                box-shadow: var(--shadow)
+            }
+
+                .kpi .l {
+                    font-size: 12px;
+                    color: var(--muted);
+                    font-weight: 900;
+                    letter-spacing: .8px;
+                    text-transform: uppercase
+                }
+
+                .kpi .v {
+                    font-size: 26px;
+                    font-weight: 900;
+                    margin-top: 5px
+                }
+
+            .grid {
+                display: grid;
+                gap: 14px
+            }
+
+            .grid-2 {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(3,minmax(0,1fr))
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(4,minmax(0,1fr))
+            }
+
+            input[type=text], input[type=date], input[type=time], input[type=password], select, textarea {
+                width: 100%;
+                padding: 10px 11px;
+                border: 1px solid var(--line-soft);
+                border-radius: 10px;
+                background: #fff;
+                font-family: inherit;
+                font-size: 13px;
+                outline: none
+            }
+
+            textarea {
+                min-height: 78px;
+                resize: vertical
+            }
+
+            .field {
+                display: flex;
+                flex-direction: column;
+                gap: 6px
+            }
+
+                .field label {
+                    font-size: 13px;
+                    font-weight: 900;
+                    color: #334155
+                }
+
+            .table-wrap {
+                overflow: auto;
+                border: 1px solid var(--line-soft);
+                border-radius: 16px
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background: #fff
+            }
+
+            th, td {
+                border: 1px solid #e2e8f0;
+                padding: 9px 10px;
+                font-size: 13px;
+                vertical-align: top
+            }
+
+            th {
+                background: #f7fafc;
+                text-align: left;
+                color: #334155
+            }
+
+            .state {
+                padding: 5px 9px;
+                border-radius: 999px;
+                font-weight: 900;
+                font-size: 12px;
+                display: inline-block
+            }
+
+            .s-draft {
+                background: #eff6ff;
+                color: #1d4ed8
+            }
+
+            .s-exec {
+                background: #ecfdf5;
+                color: #047857
+            }
+
+            .s-close {
+                background: #f1f5f9;
+                color: #334155
+            }
+
+            .s-obs {
+                background: #fff7ed;
+                color: #c2410c
+            }
+
+            .sheet-wrap {
+                background: #fff;
                 border-radius: 18px;
-                box-shadow: 0 20px 60px rgba(0,0,0,.30);
-                position: relative;
-                animation: modalShow .25s ease;
+                box-shadow: var(--shadow);
+                overflow: auto;
+                border: 1px solid #cbd5e1
             }
-  </style>
+
+            .sheet {
+                min-width: 1080px;
+                border: 2px solid var(--line);
+                border-collapse: collapse;
+                width: 100%;
+                table-layout: fixed
+            }
+
+                .sheet td, .sheet th {
+                    border: 1.5px solid var(--line);
+                    padding: 4px 6px;
+                    vertical-align: top;
+                    font-size: 12px;
+                    line-height: 1.25
+                }
+
+            .blue-title {
+                background: var(--blue-2);
+                color: #fff;
+                text-align: center;
+                font-weight: 900;
+                text-transform: uppercase;
+                font-size: 14px !important;
+                padding: 6px !important
+            }
+
+            .blue-subtitle {
+                background: #2c7db8;
+                color: #fff;
+                text-align: center;
+                font-weight: 900;
+                text-transform: uppercase;
+                font-size: 13px !important
+            }
+
+            .blue-label {
+                background: var(--blue-2);
+                color: #fff;
+                font-weight: 900;
+                text-align: center;
+                font-size: 12px !important
+            }
+
+            .section-number {
+                background: #000;
+                color: #fff;
+                text-align: center;
+                font-weight: 900;
+                width: 24px
+            }
+
+            .section-heading {
+                background: var(--blue-2);
+                color: #fff;
+                text-align: center;
+                font-weight: 900;
+                font-size: 15px !important;
+                padding: 4px !important
+            }
+
+            .gray {
+                background: #f1f3f5
+            }
+
+            .large-cell {
+                height: 78px
+            }
+
+            .obs {
+                height: 110px
+            }
+
+            .check-row {
+                display: grid;
+                grid-template-columns: 1fr 24px;
+                gap: 8px;
+                min-height: 20px
+            }
+
+                .check-row input[type=checkbox] {
+                    width: 18px;
+                    height: 18px;
+                    margin: 0;
+                    accent-color: var(--blue)
+                }
+
+            .excel-table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed
+            }
+
+                .excel-table td, .excel-table th {
+                    border: 1.5px solid #111;
+                    padding: 6px;
+                    font-size: 12px
+                }
+
+            .checkbox-box {
+                display: inline-block;
+                width: 18px;
+                height: 18px;
+                border: 1.5px solid #111;
+                background: #fff;
+                vertical-align: middle
+            }
+
+                .checkbox-box.checked {
+                    background: #0f8a4b;
+                    position: relative
+                }
+
+                    .checkbox-box.checked:after {
+                        content: '✓';
+                        position: absolute;
+                        inset: 0;
+                        color: #fff;
+                        text-align: center;
+                        font-weight: 900
+                    }
+
+            .eso-grid {
+                display: grid;
+                grid-template-columns: repeat(3,minmax(0,1fr));
+                border: 1.5px solid #111;
+                border-top: none
+            }
+
+            .eso-card {
+                border-right: 1.5px solid #111;
+                border-bottom: 1.5px solid #111
+            }
+
+                .eso-card:nth-child(3n) {
+                    border-right: none
+                }
+
+            .eso-head {
+                background: var(--green-soft);
+                font-weight: 900;
+                text-align: center;
+                padding: 8px;
+                border-bottom: 1.5px solid #111;
+                position: relative
+            }
+
+            .eso-q {
+                display: flex;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 7px;
+                border-bottom: 1.5px solid #111;
+                min-height: 38px
+            }
+
+                .eso-q:last-child {
+                    border-bottom: none
+                }
+
+            .modal-bg {
+                position: fixed;
+                inset: 0;
+                background: rgba(15,23,42,.55);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                z-index: 100
+            }
+
+                .modal-bg.show {
+                    display: flex
+                }
+
+            .modal {
+                width: 100%;
+                max-width: 430px;
+                background: #fff;
+                border-radius: 18px;
+                box-shadow: 0 24px 44px rgba(15,23,42,.25);
+                overflow: hidden
+            }
+
+            .modal-head {
+                background: linear-gradient(135deg,var(--blue),var(--blue-dark));
+                color: #fff;
+                padding: 16px 18px;
+                font-weight: 900;
+                display: flex;
+                justify-content: space-between;
+                align-items: center
+            }
+
+            .modal-body {
+                padding: 18px
+            }
+
+            .close {
+                border: none;
+                background: rgba(255,255,255,.18);
+                color: #fff;
+                width: 32px;
+                height: 32px;
+                border-radius: 9px;
+                font-size: 18px;
+                cursor: pointer
+            }
+
+            @@media(max - width:1200px) {
+                .kpis, .grid-4 {
+                    grid-template-columns: repeat(2,minmax(0,1fr))
+                }
+
+                .grid-3, .grid-2 {
+                    grid-template-columns: 1fr
+                }
+
+                .eso-grid {
+                    grid-template-columns: 1fr
+                }
+
+                .eso-card {
+                    border-right: none
+                }
+            }
+
+            @@media(max - width:760px) {
+                body {
+                    padding: 12px
+                }
+
+                .hero {
+                    display: block;
+                    padding: 18px
+                }
+
+                .hero-badges {
+                    justify-content: flex-start;
+                    margin-top: 12px
+                }
+
+                .kpis {
+                    grid-template-columns: 1fr
+                }
+            }
+
+            @@media print {
+                body {
+                    background: #fff;
+                    padding: 0
+                }
+
+                .hero, .tabs, .toolbar, .btn, .modal-bg {
+                    display: none !important
+                }
+
+                .view {
+                    display: block
+                }
+
+                    .view:not(.active) {
+                        display: none
+                    }
+
+                .card, .sheet-wrap {
+                    box-shadow: none;
+                    border: none;
+                    border-radius: 0
+                }
+
+                .sheet {
+                    min-width: auto
+                }
+            }
+
+            /* CONTROL ANEXOS  */
+            .anexos-control {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 15px 0 20px 30px;
+}
+
+.anexos-control label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+    </style>
 </head>
 <body>
-  <div class="shell">
-    <section class="hero">
-      <div>
-        <h1>Permisos de Trabajo · Prototipo de Alta Fidelidad</h1>
-        <p>Versión con pestaña 0 de inicio incorporada, manteniendo la misma estética alta fidelidad: panel principal, creación de nuevo permiso, grilla de últimos permisos y filtros para búsqueda histórica.</p>
-      </div>
-      <div class="hero-badges">
-        <div class="badge">Tab 0 Inicio</div>
-        <div class="badge">Firma con token</div>
-        <div class="badge">Diseño responsive</div>
-      </div>
+    <div class="app">
+        <section class="hero">
+            <div><h1>Sistema Web · Gestión de Permisos de Trabajo</h1><p>Compilado principal con Inicio, Carga de Planificación, Permiso de Trabajo, Anexos I a VI y ATS. Mantiene la experiencia tipo Excel Web para cargar los anexos y una interfaz de navegación por pestañas para operación diaria.</p></div>
+            @* <div class="hero-badges"><span class="badge">Permisos + ATS</span><span class="badge">Anexos I-VI</span><span class="badge">Firma con Token</span></div> *@
+        </section>
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="inicio">Inicio</button><button class="tab-btn" data-tab="planificacion">Carga de Planificación</button><button class="tab-btn" data-tab="permiso">Permiso de Trabajo</button><button class="tab-btn" data-tab="ats">ATS</button>
+        </nav>
+        @* INICIO *@
+        <section class="view active" id="inicio">
+            <div class="kpis"><div class="kpi"><div class="l">Permisos hoy</div><div class="v">08</div></div><div class="kpi"><div class="l">En ejecución</div><div class="v">03</div></div><div class="kpi"><div class="l">Cerrados semana</div><div class="v">17</div></div><div class="kpi"><div class="l">Observados</div><div class="v">01</div></div></div>
+            <div class="card">
+                <div class="head"><div><h2>Inicio</h2><div class="subtle">Panel principal para crear permisos y consultar histórico.</div></div></div><div class="body">
+                <div class="toolbar"><div class="left"><button class="btn jump" data-target="planificacion">+ Crear Nuevo Permiso de Trabajo</button></div><div class="right"><input type="text" placeholder="Buscar por PT, obra, sector, contratista..." style="min-width:310px"><button class="btn soft">Buscar</button></div></div>
+                <div class="grid grid-4" style="margin-bottom:14px"><div class="field"><label>Estado</label><select><option>Todos</option><option>Borrador</option><option>En ejecución</option><option>Cerrado</option><option>Observado</option></select></div><div class="field"><label>Obra</label><select><option>Todas</option><option>ET Luján de Cuyo</option><option>ET Cruz de Piedra</option><option>Parque Solar</option></select></div><div class="field"><label>Desde</label><input type="date"></div><div class="field"><label>Hasta</label><input type="date"></div></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>PT</th><th>Obra</th><th>Sector</th><th>Contratista</th><th>Actividad</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr></thead>
+                        <tbody>
+                            @if (Model.Permisos != null && Model.Permisos.Any())
+                            {
+                                @foreach (var permiso in Model.Permisos)
+                                {
+                                    <tr>
+                                        <td>PT-@permiso.Id.ToString("D6")</td>
+                                        <td>@permiso.NombreObra</td>
+                                        <td>@permiso.NombreSector</td>
+                                        <td>@permiso.NombreContratista</td>
+                                        <td>@permiso.NombreTarea</td>
+                                        <td><span class="state s-draft">@permiso.Estado</span></td>
+                                        <td>@permiso.Fecha.ToString("dd/MM/yyyy")</td>
+                                        <td><button class="btn small jump" data-target="permiso">Abrir</button></td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="8" style="text-align: center; padding: 20px; color: var(--muted);">
+                                        No hay permisos registrados
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="inicio">0. Inicio</button>
-      <button class="tab-btn" data-tab="planificacion">1. Carga de Planificación</button>
-      <button class="tab-btn" data-tab="permiso">2. Permiso de Trabajo</button>
-      <button class="tab-btn" data-tab="anexo1">3. Anexo I</button>
-      <button class="tab-btn" data-tab="ats">4. ATS</button>
-    </div>
-
-    <section class="view active" id="inicio">
-      <div class="kpis">
-        <div class="kpi"><div class="l">Permisos hoy</div><div class="v">08</div></div>
-        <div class="kpi"><div class="l">En ejecución</div><div class="v">03</div></div>
-        <div class="kpi"><div class="l">Cerrados esta semana</div><div class="v">17</div></div>
-        <div class="kpi"><div class="l">Observados</div><div class="v">01</div></div>
-      </div>
-
-      <div class="card">
-        <div class="head">
-          <div>
-            <h2>Página principal</h2>
-            <div class="subtle">Acceso rápido a creación de nuevos permisos y consulta de permisos ya emitidos.</div>
-          </div>
-          <span class="pill">Tab 0 agregado a la misma estética</span>
-        </div>
-        <div class="body">
-          <div class="toolbar">
-            <div class="left">
-              <button class="btn jump" data-target="planificacion">+ Crear Nuevo Permiso de Trabajo</button>
-              <button class="btn secondary jump" data-target="permiso">Abrir último borrador</button>
-            </div>
-            <div class="right">
-              <input type="text" placeholder="Buscar por PT, obra, sector, contratista..." style="min-width:300px;max-width:100%">
-              <button class="btn soft">Buscar</button>
-            </div>
-          </div>
-
-          <div class="grid grid-4" style="margin-bottom:16px">
-            <div class="field"><label>Estado</label><select><option>Todos</option><option>Borrador</option><option>En ejecución</option><option>Cerrado</option><option>Con observaciones</option></select></div>
-            <div class="field"><label>Obra</label><select><option>Todas las obras</option><option>ET Luján de Cuyo</option><option>ET Cruz de Piedra</option><option>Parque Solar</option></select></div>
-            <div class="field"><label>Desde</label><input type="date" value="2026-06-01"></div>
-            <div class="field"><label>Hasta</label><input type="date" value="2026-06-08"></div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>PT</th>
-                  <th>Obra</th>
-                  <th>Lugar / sector</th>
-                  <th>Contratista</th>
-                  <th>Actividad</th>
-                  <th>Estado</th>
-                  <th>Fecha</th>
-                  <th>Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                @if (Model.Permisos != null && Model.Permisos.Any())
-                {
-                    @foreach (var permiso in Model.Permisos)
-                    {
-                        <tr>
-                          <td>PT-@permiso.Id.ToString("D6")</td>
-                          <td>@permiso.NombreObra</td>
-                          <td>@permiso.NombreSector</td>
-                          <td>@permiso.NombreContratista</td>
-                          <td>@permiso.NombreTarea</td>
-                          <td><span class="state s-draft">@permiso.Estado</span></td>
-                          <td>@permiso.Fecha.ToString("dd/MM/yyyy")</td>
-                          <td><button class="btn small jump" data-target="permiso">Abrir</button></td>
-                        </tr>
-                    }
-                }
-                else
-                {
-                    <tr>
-                      <td colspan="8" style="text-align: center; padding: 20px; color: var(--muted);">
-                        No hay permisos registrados
-                      </td>
-                    </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-
-          <div class="quick-actions">
-            <div class="qa">
-              <h4>Nuevo permiso</h4>
-              <p>Comienza por la carga de planificación para seleccionar qué tareas se ejecutan en el día y luego pasar al permiso.</p>
-              <button class="btn jump" data-target="planificacion">Ir a planificación</button>
-            </div>
-            <div class="qa">
-              <h4>Últimos borradores</h4>
-              <p>Acceso rápido a permisos en curso o pendientes de completar sin salir de la pantalla principal.</p>
-              <button class="btn secondary jump" data-target="permiso">Abrir permiso</button>
-            </div>
-            <div class="qa">
-              <h4>Búsqueda histórica</h4>
-              <p>Utiliza filtros por estado, obra y rango de fechas para revisar permisos anteriores emitidos en la operación.</p>
-              <button class="btn soft">Aplicar filtros</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    @* PLANIFICACION *@
     <section class="view" id="planificacion">
-      <div class="kpis">
-        <div class="kpi"><div class="l">Obra</div><div class="v">ET Luján</div></div>
-        <div class="kpi"><div class="l">Tareas planificadas</div><div class="v">12</div></div>
-        <div class="kpi"><div class="l">Seleccionadas hoy</div><div class="v">4</div></div>
-        <div class="kpi"><div class="l">Fuente</div><div class="v">Planificación</div></div>
-      </div>
-      <div class="card">
-        <div class="head">
-          <div><h2>Carga de Planificación</h2><div class="subtle">Listado base para seleccionar las tareas a realizar en el día.</div></div>
-          <span class="pill">Paso inicial operativo</span>
-        </div>
-        <div class="body">
-          <div class="toolbar">
-                        <div class="left">
-                            <button class="btn">Carga masiva</button>
-                            <button class="btn secondary"
-                                    type="button"
-                                    onclick="abrirModal()">
-                                Carga individual
-                            </button>
-                        </div>
-            <div class="right"><input type="text" placeholder="Buscar tarea, sector, contratista..." style="min-width:280px"><button class="btn soft">Filtrar seleccionadas</button></div>
-          </div>
-          <div class="table-wrap">
+        <div class="kpis"><div class="kpi"><div class="l">Obra</div><div class="v">ET Luján</div></div><div class="kpi"><div class="l">Tareas planificadas</div><div class="v">12</div></div><div class="kpi"><div class="l">Seleccionadas</div><div class="v">04</div></div><div class="kpi"><div class="l">Fuente</div><div class="v">Planificación</div></div></div>
+        <div class="card">
+            <div class="head"><div><h2>Carga de Planificación</h2><div class="subtle">Base de datos diaria de tareas planificadas para seleccionar las que se ejecutan.</div></div><span class="pill">Paso 1</span></div><div class="body">
+            <div class="toolbar"><div class="left"><button class="btn">Carga masiva</button><button class="btn secondary">Carga individual</button></div><div class="right"><input type="text" placeholder="Buscar tarea..." style="min-width:280px"><button class="btn soft">Filtrar</button></div></div><div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>Sel.</th><th>Código</th><th>Tarea planificada</th><th>Obra / frente</th><th>Sector</th><th>Contratista</th><th>Riesgo principal</th><th>Planificada</th></tr>
-              </thead>
-              <tbody>
-                @if (Model.Tareas != null && Model.Tareas.Any())
-                {
-                    @foreach (var tarea in Model.Tareas)
+                <thead><tr><th>Sel.</th><th>Código</th><th>Tarea planificada</th><th>Obra/Frente</th><th>Sector</th><th>Contratista</th><th>Riesgo</th><th>Horario</th></tr></thead>
+                <tbody>
+                    @if (Model.Tareas != null && Model.Tareas.Any())
+                    {
+                        @foreach (var tarea in Model.Tareas)
+                        {
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>@tarea.Codigo</td>
+                                <td>@tarea.Nombre</td>
+                                <td>@tarea.Obra</td>
+                                <td>@tarea.Sector</td>
+                                <td>@tarea.Contratista</td>
+                                <td>@tarea.Riesgo</td>
+                                <td>@tarea.FechaPlanificada.ToString("dd/MM/yyyy HH:mm")</td>
+                            </tr>
+                        }
+                    }
+                    else
                     {
                         <tr>
-                          <td><input type="checkbox"></td>
-                          <td>@tarea.Codigo</td>
-                          <td>@tarea.Nombre</td>
-                          <td>@tarea.Obra</td>
-                          <td>@tarea.Sector</td>
-                          <td>@tarea.Contratista</td>
-                          <td>@tarea.Riesgo</td>
-                          <td>@tarea.FechaPlanificada.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td colspan="8" style="text-align: center; padding: 20px; color: var(--muted);">
+                                No hay tareas planificadas
+                            </td>
                         </tr>
                     }
-                }
-                else
-                {
-                    <tr>
-                      <td colspan="8" style="text-align: center; padding: 20px; color: var(--muted);">
-                        No hay tareas planificadas
-                      </td>
-                    </tr>
-                }
-              </tbody>
+                </tbody>
             </table>
-          </div>
         </div>
-      </div>          
-    </section>
+    </div>
+</div>
 
-    <section class="view" id="permiso">
-      <div class="card">
-        <div class="head">
-          <div><h2>Permiso de Trabajo</h2><div class="subtle">Registro principal, ESO, responsables, validez, observaciones, cierre y participantes.</div></div>
-          <span class="pill">Vista principal</span>
-        </div>
-        <div class="body">
-          <div class="excel">
-            <table class="excel-table">
-              <colgroup><col style="width:16%"><col style="width:34%"><col style="width:33%"><col style="width:17%"></colgroup>
-              <tr><td colspan="3" class="gray"></td><td class="head-cell"><strong>PT N°:</strong> <span style="float:right">PT-000124</span></td></tr>
-              <tr><td class="head-cell" style="text-align:center">Obra:</td><td class="gray">ET Luján de Cuyo</td><td class="head-cell">Lugar de Trabajo:</td><td class="gray">Patio Norte</td></tr>
-              <tr><td class="head-cell" style="text-align:center">Contratista:</td><td class="gray">Contratista Ejemplo S.A.</td><td class="head-cell">Supervisor:</td><td class="gray">Supervisor Operativo</td></tr>
-              <tr>
-                <td class="head-cell" style="text-align:center;height:88px">Actividad a desarrollar:</td>
-                <td colspan="2" class="gray">Mantenimiento sobre tablero, consignación, verificación operativa, adecuación del frente y liberación controlada.</td>
-                <td class="gray">
-                  <div style="display:grid;gap:10px">
-                    <div><strong>Fecha de Inicio:</strong> <span style="float:right">06/06/2026</span></div>
-                    <div><strong>N° de Licencia:</strong> <span style="float:right">LIC-2026-0187</span></div>
-                    <div style="display:flex;justify-content:space-between"><strong>¿Existe procedimiento aplicable?</strong> <span class="checkbox checked"></span></div>
-                    <div style="display:flex;justify-content:space-between"><strong>Anexo ATS</strong> <span class="checkbox checked"></span></div>
-                  </div>
-                </td>
-              </tr>
-              <tr><td colspan="4" class="blue-label">Breve descripción de los trabajos</td></tr>
-              <tr><td colspan="4" class="gray" style="height:120px">Se realizarán tareas planificadas del día con control de energías, demarcación preventiva, inspección de herramientas y ejecución con responsables habilitados.</td></tr>
-            </table>
-
+</section>
+@* PERMISO DE TRABAJO *@
+<section class="view" id="permiso">
+    <div class="card">
+        <div class="head"><div><h2>Permiso de Trabajo</h2><div class="subtle">Registro principal, ESO, responsables, validez, cierre y participantes.</div></div><span class="pill">PT-000124</span></div><div class="body">
+        <div class="sheet-wrap">
+            <table class="sheet"><colgroup><col style="width:26px"><col style="width:135px"><col style="width:230px"><col style="width:230px"><col style="width:230px"><col style="width:235px"></colgroup><tr><td colspan="5" class="gray"></td><td><b>PT N°:</b> PT-000124</td></tr><tr><td></td><td class="blue-label">Obra</td><td>ET Luján de Cuyo</td><td class="blue-label">Lugar de Trabajo</td><td>Patio Norte</td><td class="blue-label">Fecha de Inicio<br><input type="date"></td></tr><tr><td></td><td class="blue-label">Contratista</td><td>Contratista Ejemplo S.A.</td><td class="blue-label">Supervisor</td><td>Supervisor Operativo</td><td class="blue-label">N° de Licencia<br><input type="text"></td></tr><tr><td></td><td class="blue-label">Actividad a desarrollar</td><td colspan="3" class="large-cell"><textarea>Mantenimiento sobre tablero, consignación, verificación operativa, adecuación del frente y liberación controlada.</textarea></td><td><b>¿Existe procedimiento aplicable?</b> <span class="checkbox-box checked"></span><br><br><b>Anexo ATS</b> <span class="checkbox-box checked"></span></td></tr><tr><td colspan="6" class="blue-title">Breve descripción de los trabajos</td></tr><tr><td></td><td colspan="5" class="large-cell"><textarea>Se realizarán tareas planificadas del día con control de energías, demarcación preventiva, revisión de herramientas y ejecución con responsables habilitados.</textarea></td></tr></table>
             <div class="section-bar">Anexo Estándares de Seguridad Obligatorios (ESO)</div>
             <div class="eso-grid">
-              <div class="eso-card"><div class="eso-head">Bloqueo y Etiquetado <span class="icon">🔒</span></div>
-                <div class="eso-q"><span>1). ¿Se identificaron todas las fuentes de energía?</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>2). ¿El personal es idóneo para realizar la consignación?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>3). ¿Se le informó a todos los involucrados?</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>4). ¿Se cumplen las 5 reglas de oro?</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>5). ¿Se necesita colocar bloqueos secundarios?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>6). ¿Aplica el RUTE?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>7). Otro:</span><span class="checkbox"></span></div>
-              </div>
-              <div class="eso-card"><div class="eso-head">Trabajo en Altura <span class="icon">🧗</span></div>
-                <div class="eso-q"><span>1). ¿El trabajo en altura es igual o superior a 2 m?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>2). ¿El andamio está inspeccionado y habilitado?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>3). ¿Arnés y cabos de vida en buen estado?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>4). ¿El salva caída retráctil funciona correctamente?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>5). ¿Se midió velocidad del viento?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>6). ¿Plataformas/barquillas inspeccionadas?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>7). Otro:</span><span class="checkbox"></span></div>
-              </div>
-              <div class="eso-card"><div class="eso-head">Trabajos con Tensión <span class="icon">⚡</span></div>
-                <div class="eso-q"><span>1). Las herramientas fueron verificadas</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>2). Herramientas acordes al nivel de tensión</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>3). Certificación vigente</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>4). Operarios con habilitación</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>5). Equipos aislados</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>6). Plan y rol de rescate</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>7). Otro:</span><span class="checkbox"></span></div>
-              </div>
-              <div class="eso-card"><div class="eso-head">Izaje <span class="icon">🏗️</span></div>
-                <div class="eso-q"><span>1). ¿La tarea de izaje supera 4000 kg?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>2). ¿Equipo de izado inspeccionado?</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>3). ¿Se requiere plan de izaje?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>4). ¿Elementos inspeccionados?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>5). ¿Se requiere señalero / eslingador?</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>6). ¿Se midió velocidad del viento?</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>7). Otro:</span><span class="checkbox"></span></div>
-              </div>
-              <div class="eso-card"><div class="eso-head">Espacio Confinado <span class="icon">🧯</span></div>
-                <div class="eso-q"><span>1). ¿Se requiere medición de gases?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>2). ¿Pueden existir mezclas explosivas?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>3). ¿Se requiere kit de rescate?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>4). ¿Ventilación forzada permanente?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>5). ¿Iluminación antillama?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>6). ¿Medios de acceso/descenso adecuados?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>7). Otro:</span><span class="checkbox"></span></div>
-              </div>
-              <div class="eso-card"><div class="eso-head">Excavaciones <span class="icon">👷</span></div>
-                <div class="eso-q"><span>1). ¿La excavación supera 1,2 m?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>2). ¿Existen planos de interferencias?</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>3). ¿Se realizaron cateos previos?</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>4). ¿Se realizó estudio geo radar?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>5). ¿Se requiere señalización?</span><span class="checkbox checked"></span></div>
-                <div class="eso-q"><span>6). ¿Se requiere vigía y arnés?</span><span class="checkbox"></span></div>
-                <div class="eso-q"><span>7). Otro:</span><span class="checkbox"></span></div>
-              </div>
-            </div>
-            <div class="section-bar">Responsabilidades (día 1)</div>
-            <table class="excel-table"><tr><td class="head-cell">Autorizante:</td><td>Firma</td><td>Aclaración</td></tr><tr><td class="head-cell">Ejecutante:</td><td>Firma</td><td>Aclaración</td></tr><tr><td class="head-cell">Higiene y Seguridad:</td><td>Firma</td><td>Aclaración</td></tr><tr><td colspan="3" class="head-cell">Nota: No se requiere la firma del supervisor de SHE para iniciar las actividades</td></tr></table>
-            <div class="section-bar">Validez</div>
-            <table class="excel-table"><tr><td class="head-cell" style="text-align:center">Día 2</td><td class="head-cell" style="text-align:center">Día 3</td><td class="head-cell" style="text-align:center">Día 4</td><td class="head-cell" style="text-align:center">Día 5</td><td class="head-cell" style="text-align:center">Día 6</td><td class="head-cell" style="text-align:center">Día 7</td></tr><tr><td style="height:72px;text-align:center">____/____/____</td><td style="text-align:center">____/____/____</td><td style="text-align:center">____/____/____</td><td style="text-align:center">____/____/____</td><td style="text-align:center">____/____/____</td><td style="text-align:center">____/____/____</td></tr><tr><td style="text-align:center">Firma Autorizante</td><td style="text-align:center">Firma Autorizante</td><td style="text-align:center">Firma Autorizante</td><td style="text-align:center">Firma Autorizante</td><td style="text-align:center">Firma Autorizante</td><td style="text-align:center">Firma Autorizante</td></tr><tr><td style="text-align:center">Firma Ejecutante</td><td style="text-align:center">Firma Ejecutante</td><td style="text-align:center">Firma Ejecutante</td><td style="text-align:center">Firma Ejecutante</td><td style="text-align:center">Firma Ejecutante</td><td style="text-align:center">Firma Ejecutante</td></tr><tr><td colspan="6" class="head-cell">Nota: Todos los involucrados antes de comenzar las tareas deberán firmar y confeccionar el ATS participando de la charla diaria de 5 min.</td></tr><tr><td colspan="6"><strong>Observaciones:</strong></td></tr></table>
-            <div class="section-bar">Cierre de permiso de trabajo</div>
-            <table class="excel-table"><tr><td class="head-cell" rowspan="2" style="width:32%;text-align:center">CIERRE DE PERMISO DE TRABAJO</td><td><div style="display:flex;justify-content:space-between"><strong>Finalización</strong><span class="checkbox"></span></div></td><td><div style="display:flex;justify-content:space-between"><strong>Emergencia</strong><span class="checkbox"></span></div></td></tr><tr><td style="text-align:center">Firma Ejecutante</td><td style="text-align:center">Firma de Autorizante</td></tr><tr><td class="head-cell">Fecha:</td><td colspan="2"></td></tr><tr><td colspan="3" class="blue-label">Acciones que salvan vidas. Si observa un incumplimiento, usted tiene la autoridad para detener cualquier trabajo</td></tr></table>
-          </div>
+                @foreach (var categoria in Model.CategoriasESO)
+                {
+                    <div class="eso-card">
 
-          <div class="card" style="margin-top:18px">
-            <div class="head"><div><h3>Participantes y firma con token</h3><div class="subtle">Bloque agregado al pie del permiso para seleccionar todos los participantes y navegar a otras vistas.</div></div><span class="pill">Con accesos rápidos</span></div>
-            <div class="body">
-              <div class="participants">
-                <div class="person-card">
-                  <div class="field"><label>Nombre y apellido</label><select><option>Operario 1</option><option>Operario 2</option><option>Supervisor Operativo</option></select></div>
-                  <div class="field" style="margin-top:10px"><label>DNI</label><input type="text" value="30.000.000"></div>
-                  <div class="person-actions"><button class="btn small open-token" data-name="Operario 1">Firma con Token</button><span class="hint">Solicita contraseña</span></div>
-                  <div class="person-links"><button class="btn small secondary jump" data-target="ats">ATS</button><button class="btn small secondary jump" data-target="anexo1">Anexo I</button></div>
-                </div>
-                <div class="person-card">
-                  <div class="field"><label>Nombre y apellido</label><select><option>Operario 2</option><option>Operario 1</option><option>Supervisor Operativo</option></select></div>
-                  <div class="field" style="margin-top:10px"><label>DNI</label><input type="text" value="31.000.000"></div>
-                  <div class="person-actions"><button class="btn small open-token" data-name="Operario 2">Firma con Token</button><span class="hint">Firma digital simulada</span></div>
-                  <div class="person-links"><button class="btn small secondary jump" data-target="ats">ATS</button><button class="btn small secondary jump" data-target="anexo1">Anexo I</button></div>
-                </div>
-                <div class="person-card">
-                  <div class="field"><label>Nombre y apellido</label><select><option>Supervisor Operativo</option><option>Operario 1</option><option>Operario 2</option></select></div>
-                  <div class="field" style="margin-top:10px"><label>DNI</label><input type="text" value="32.000.000"></div>
-                  <div class="person-actions"><button class="btn small open-token" data-name="Supervisor Operativo">Firma con Token</button><span class="hint">Presencia / conformidad</span></div>
-                  <div class="person-links"><button class="btn small secondary jump" data-target="ats">ATS</button><button class="btn small secondary jump" data-target="anexo1">Anexo I</button></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+                        <div class="eso-head">
+                            @categoria.Nombre
 
-    <section class="view" id="anexo1">
-      <div class="card">
-        <div class="head"><div><h2>Anexo I · Bloqueo y Etiquetado de Energías</h2><div class="subtle">Diseño del anexo específico con la misma línea estética general.</div></div><span class="pill">Anexo detallado</span></div>
-        <div class="body">
-          <div class="grid grid-2">
-            <div class="card"><div class="head"><h3>Solicitud de autorización</h3></div><div class="body"><div class="grid grid-2"><div class="field"><label>Tipo de trabajo</label><select><option>Equipos de Potencia</option><option>Equipos Auxiliares</option><option>Con Tensión</option></select></div><div class="field"><label>Estado del equipo</label><select><option>En servicio</option><option>Fuera de servicio</option></select></div><div class="field"><label>Lugar de trabajo</label><input type="text" value="Patio Norte"></div><div class="field"><label>Solicitado para el día</label><input type="date" value="2026-06-06"></div></div><div class="field" style="margin-top:12px"><label>Trabajos a realizar</label><textarea>Consignación, bloqueo, señalización y entrega segura de los equipos para intervención.</textarea></div></div></div>
-            <div class="card"><div class="head"><h3>Condiciones de entrega</h3></div><div class="body"><table><tbody><tr><td>Corte visible</td><td style="width:70px;text-align:center"><span class="checkbox"></span></td></tr><tr><td>Tarjeta de Peligro NO OPERAR</td><td style="text-align:center"><span class="checkbox"></span></td></tr><tr><td>Recierre anulados</td><td style="text-align:center"><span class="checkbox"></span></td></tr><tr><td>Bloqueo eléctrico y mecánico</td><td style="text-align:center"><span class="checkbox"></span></td></tr><tr><td>Puestas a tierra</td><td style="text-align:center"><span class="checkbox"></span></td></tr><tr><td>Identificación de zona Peligro y Trabajo</td><td style="text-align:center"><span class="checkbox"></span></td></tr></tbody></table></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+                            @if (!string.IsNullOrEmpty(categoria.Icono))
+                            {
+                                <span class="icon">@categoria.Icono</span>
+                            }
+                        </div>
 
-    <section class="view" id="ats">
-      <div class="card">
-        <div class="head"><div><h2>ATS · Análisis de Trabajo Seguro</h2><div class="subtle">Datos del registro principal, detalle ATS y accesos finales.</div></div><span class="pill">Vinculado al permiso</span></div>
-        <div class="body">
-          <div class="excel">
-            <table class="excel-table"><colgroup><col style="width:28%"><col style="width:34%"><col style="width:38%"></colgroup><tr><td colspan="2" class="head-cell">ANÁLISIS DE TRABAJO SEGURO (ATS)</td><td class="head-cell">Registro - Agosto 2025 - Rev.4</td></tr><tr><td class="head-cell">Tarea a realizar:</td><td colspan="2" class="gray">Mantenimiento de tablero, consignación, demarcación, ejecución y liberación del frente de trabajo.</td></tr><tr><td class="head-cell">Se paralizaron las tareas por:</td><td class="head-cell">Fecha:</td><td class="head-cell">Hora:</td></tr><tr><td class="gray">Viento / Lluvia / Tormenta / Condición o acto inseguro</td><td class="gray"></td><td class="gray"></td></tr></table>
-            <div class="section-bar">Equipos, Máquinas y Herramientas a utilizar en la tarea</div>
-            <div class="ats-columns">
-              <div class="ats-col"><div class="ats-item"><span>Camionetas</span><span class="checkbox checked"></span></div><div class="ats-item"><span>Camiones</span><span class="checkbox"></span></div><div class="ats-item"><span>Hidrogrúa</span><span class="checkbox"></span></div><div class="ats-item"><span>Grúa</span><span class="checkbox"></span></div></div>
-              <div class="ats-col"><div class="ats-item"><span>Tractores</span><span class="checkbox"></span></div><div class="ats-item"><span>Máquina viales</span><span class="checkbox"></span></div><div class="ats-item"><span>Sogas</span><span class="checkbox"></span></div><div class="ats-item"><span>Barquillas</span><span class="checkbox"></span></div></div>
-              <div class="ats-col"><div class="ats-item"><span>Plataformas Elevadoras</span><span class="checkbox"></span></div><div class="ats-item"><span>Hormigonera</span><span class="checkbox"></span></div><div class="ats-item"><span>Grupo electrógeno</span><span class="checkbox"></span></div><div class="ats-item"><span>Equipos de soldar</span><span class="checkbox"></span></div></div>
-              <div class="ats-col"><div class="ats-item"><span>Eslingas/fajas/grilletes</span><span class="checkbox checked"></span></div><div class="ats-item"><span>Aparejos</span><span class="checkbox"></span></div><div class="ats-item"><span>Escaleras</span><span class="checkbox"></span></div><div class="ats-item"><span>Andamios</span><span class="checkbox"></span></div></div>
-              <div class="ats-col"><div class="ats-item"><span>Herr. Manuales</span><span class="checkbox checked"></span></div><div class="ats-item"><span>Herr. Eléctricas</span><span class="checkbox checked"></span></div><div class="ats-item"><span>Herr. Neumáticas</span><span class="checkbox"></span></div><div class="ats-item"><span>Otros</span><span class="checkbox"></span></div></div>
+                        @foreach (var item in categoria.Items)
+                        {
+                            <div class="eso-q">
+                                <span>@item.Descripcion</span>
+
+                                <input type="checkbox"
+                                       class="eso-check">
+                            </div>
+                        }
+
+                    </div>
+                }
             </div>
-            <div class="section-bar">Análisis de Trabajo Seguro</div>
-            <table class="excel-table"><tr><td class="head-cell" style="text-align:center;width:27%">Pasos Básicos de la Tarea</td><td class="head-cell" style="text-align:center;width:31%">Identificación de peligros asociados</td><td class="head-cell" style="text-align:center">Medidas Preventivas Recomendadas</td></tr><tr><td rowspan="8" class="gray"></td><td>Incidentes de tránsito</td><td>Respetar leyes de tránsito</td></tr><tr><td>Atrapamientos / golpes</td><td>Verificar estado de herramientas</td></tr><tr><td>Caídas a nivel de piso</td><td>Verificar estado de los equipos</td></tr><tr><td>Caídas en altura</td><td>Demarcar y señalizar el lugar</td></tr><tr><td>Proyección de partículas</td><td>Uso de conos y/o cartelería</td></tr><tr><td>Contacto eléctrico</td><td>Consignación de equipos / instalaciones</td></tr><tr><td>Derrames</td><td>Kit antiderrame y control final del área</td></tr><tr><td>Espacios confinados</td><td>Personal vigía y control de acceso</td></tr></table>
-          </div>
-          <div class="grid grid-4" style="margin-top:18px"><div class="field"><label>Responsable del grupo de trabajo</label><input type="text" value="Responsable del frente"></div><div class="field"><label>Orden / Permiso</label><input type="text" value="OT-7781 / PT-000124"></div><div class="field"><label>Lugar</label><input type="text" value="Patio Norte"></div><div class="field"><label>Fecha inicio</label><input type="date" value="2026-06-06"></div></div>
-          <div class="toolbar" style="margin-top:18px"><div class="left"><a class="btn" href="https://empresa.local/charla-5-min" target="_blank">Lectura Charla de 5 minutos</a><a class="btn secondary" href="https://empresa.local/registro-residuos" target="_blank">Registro de residuos</a></div></div>
-        </div>
-      </div>
-    </section>
-  </div>
-    <div class="modal-backdrop" id="modalCrearTarea">
-        <div class="pt-modal">
-            <div class="m-head">
-                <div class="m-title">
-                    Nueva Tarea
-                </div>
-                <button class="close-x"
-                        onclick="cerrarModalTarea()">
-                    ×
-                </button>
-            </div>
-            <div class="m-body">
-                <div class="grid grid-2">
-                    <div class="field">
-                        <label>Código</label>
-                        <input type="text" id="Codigo">
-                    </div>
-                    <div class="field">
-                        <label>Nombre</label>
-                        <input type="text" id="Nombre">
-                    </div>
-                    <div class="field">
-                        <label>Obra</label>
-                        <select id="ObraId">
-                            <option>Seleccione...</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label>Sector</label>
-                        <select id="SectorId">
-                            <option>Seleccione...</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label>Contratista</label>
-                        <select id="ContratistaId">
-                            <option>Seleccione...</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label>Riesgo Principal</label>
-                        <select id="RiesgoId">
-                            <option>Seleccione...</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label>Fecha Planificada</label>
-                        <input type="datetime-local">
-                    </div>
-                    <div class="field">
-                        <label>&nbsp;</label>
-                        <label>
-                            <input type="checkbox" checked>
-                            Activo
-                        </label>
-                    </div>
-                </div>
-            </div>
-            <div class="m-footer">
-                <button class="btn secondary"
-                        onclick="cerrarModalTarea()">
-                    Cancelar
-                </button>
-                <button class="btn">
-                    Guardar
-                </button>
-            </div>
-        </div>
+        </div><table class="sheet"><tr><td colspan="6" class="blue-title">Responsabilidades (día 1)</td></tr><tr><td class="blue-label">Autorizante</td><td>Firma</td><td>Aclaración</td><td class="blue-label">Ejecutante</td><td>Firma</td><td>Aclaración</td></tr><tr><td class="blue-label">Higiene y Seguridad</td><td colspan="2">Firma / Aclaración</td><td colspan="3">Nota: No se requiere firma del supervisor de SHE para iniciar actividades</td></tr><tr><td colspan="6" class="blue-title">Validez</td></tr><tr><td>Día 2</td><td>Día 3</td><td>Día 4</td><td>Día 5</td><td>Día 6</td><td>Día 7</td></tr><tr><td>____/____/____</td><td>____/____/____</td><td>____/____/____</td><td>____/____/____</td><td>____/____/____</td><td>____/____/____</td></tr><tr><td colspan="6" class="blue-title">Cierre de Permiso de Trabajo</td></tr><tr><td colspan="2">Finalización <span class="checkbox-box"></span></td><td colspan="2">Emergencia <span class="checkbox-box"></span></td><td colspan="2">Fecha: ____/____/____</td></tr></table>
+    </div>  
+    <div class="card" style="margin-top:16px"><div class="head"><h3>Participantes y Firma con Token</h3><span class="pill">Pie del permiso</span></div><div class="body"><div class="grid grid-3"><div class="field"><label>Nombre</label><input type="text"><label>DNI</label><input type="text"><button class="btn small open-token">Firma con Token</button></div><div class="field"><label>Nombre</label><input type="text"><label>DNI</label><input type="text"><button class="btn small open-token">Firma con Token</button></div><div class="field"><label>Nombre</label><input type="text"><label>DNI</label><input type="text"><button class="btn small open-token">Firma con Token</button></div></div></div></div>
+
+      <div class="anexos-control">
+        <b>Anexos a mostrar:</b>
+
+        <label>
+            <input type="checkbox"
+                   class="anexo-check"
+                   data-anexo="anexo1"
+                   checked>
+            Anexo I
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   class="anexo-check"
+                   data-anexo="anexo2"
+                   checked>
+            Anexo II
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   class="anexo-check"
+                   data-anexo="anexo3"
+                   checked>
+            Anexo III
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   class="anexo-check"
+                   data-anexo="anexo4"
+                   checked>
+            Anexo IV
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   class="anexo-check"
+                   data-anexo="anexo5"
+                   checked>
+            Anexo V
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   class="anexo-check"
+                   data-anexo="anexo6"
+                   checked>
+            Anexo VI
+        </label>
     </div>
-  <div class="modal-backdrop" id="tokenModal">
-    <div class="modal">
-      <div class="m-head">Firma con Token <button class="close-x" id="closeToken">×</button></div>
-      <div class="m-body">
-        <div id="tokenPerson" style="margin-bottom:12px"><strong>Participante:</strong> —</div>
-        <div class="field"><label>Contraseña / token</label><input type="password" id="tokenInput" placeholder="Introduce la contraseña"></div>
-        <div class="toolbar" style="margin-top:16px"><div class="right"><button class="btn secondary" id="cancelToken">Cancelar</button><button class="btn" id="confirmToken">Confirmar firma</button></div></div>
-      </div>
-    </div>
-  </div>
-   
-   
-  <script>
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const views = document.querySelectorAll('.view');
-    function activateTab(id){
-      tabButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === id));
-      views.forEach(view => view.classList.toggle('active', view.id === id));
-      window.scrollTo({top:0, behavior:'smooth'});
-    }
-    tabButtons.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
-    document.querySelectorAll('.jump').forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.target)));
-    const modal = document.getElementById('tokenModal');
-    const tokenPerson = document.getElementById('tokenPerson');
-    const tokenInput = document.getElementById('tokenInput');
-    document.querySelectorAll('.open-token').forEach(btn => {
-      btn.addEventListener('click', () => {
-        tokenPerson.innerHTML = '<strong>Participante:</strong> ' + btn.dataset.name;
-        tokenInput.value = '';
-        modal.classList.add('show');
-      });
+
+    <div class="card anexo-permiso" id="anexo1" style="margin-top:16px"><div class="head"><div><h2>Anexo I · Bloqueo y Etiquetado de Energías</h2><div class="subtle">Solicitud de autorización, entrega, recepción y normalización.</div></div><span class="pill">Anexo I</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="7" class="blue-title">GESTIÓN DE PERMISO DE TRABAJO - ANEXO I BLOQUEO Y ETIQUETADO DE ENERGÍAS</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Solicitud de autorización de trabajos especiales</td></tr><tr><td></td><td class="blue-label">Tipo de trabajo</td><td><select><option>Equipos de Potencia</option><option>Equipos Auxiliares</option><option>Con Tensión</option><option>Prueba de Equipos</option></select></td><td class="blue-label">Estado del equipo</td><td><select><option>En servicio</option><option>Fuera de servicio</option></select></td><td class="blue-label">Solicitado para el día</td><td><input type="date"></td></tr><tr><td></td><td class="blue-label">Lugar de trabajo</td><td colspan="3"><input type="text"></td><td class="blue-label">Horario</td><td><input type="text"></td></tr><tr><td></td><td colspan="6"><b>Automatismos a deshabilitar:</b><br><textarea>DAD / DAG / PRB / Automatismos según corresponda.</textarea></td></tr><tr><td></td><td class="blue-label">Análisis de riesgo</td><td>Con Riesgo <input type="checkbox"> Sin Riesgo <input type="checkbox"></td><td colspan="4"><b>Descripción del riesgo:</b><br><textarea></textarea></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">Condiciones de entrega de equipos</td></tr><tr><td></td><td colspan="6"><div class="grid grid-3"><label>Corte Visible <input type="checkbox"></label><label>Tarjeta de Peligro NO OPERAR <input type="checkbox"></label><label>Recierre anulados <input type="checkbox"></label><label>Bloqueo eléctrico y mecánico <input type="checkbox"></label><label>Puestas a tierra <input type="checkbox"></label><label>Anulación C. Continua <input type="checkbox"></label><label>Identificación zona PELIGRO <input type="checkbox"></label><label>Identificación zona TRABAJO <input type="checkbox"></label><label>Anulación C. Alterna <input type="checkbox"></label></div></td></tr><tr><td></td><td class="blue-label">Licencia CTR N°</td><td><input type="text"></td><td class="blue-label">Fecha inicio</td><td><input type="date"></td><td class="blue-label">Hora inicio</td><td><input type="time"></td></tr><tr><td></td><td colspan="3">Responsable de Maniobras: <input type="text"></td><td colspan="3">Responsable de Trabajo: <input type="text"></td></tr><tr><td class="section-number">3</td><td colspan="6" class="section-heading">Finalización</td></tr><tr><td></td><td class="blue-label">Fecha finalización</td><td><input type="date"></td><td class="blue-label">Hora finalización</td><td><input type="time"></td><td colspan="2">Tierras adicionales retiradas <input type="checkbox"></td></tr><tr><td></td><td colspan="6" class="obs"><b>Observaciones:</b><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
+
+    <div class="card anexo-permiso" id="anexo2" style="margin-top:16px"><div class="head"><div><h2>Anexo II · Trabajo en Altura</h2><div class="subtle">Lista de verificación para trabajos que superen los 2 metros de altura.</div></div><span class="pill">Anexo II</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><colgroup><col style="width:24px"><col style="width:125px"><col style="width:125px"><col style="width:120px"><col style="width:205px"><col style="width:295px"><col style="width:225px"></colgroup><tr><td colspan="7" class="blue-title">LISTA DE VERIFICACIÓN DE TRABAJO EN ALTURA</td></tr><tr><td colspan="7" class="blue-subtitle">SE APLICA PARA TRABAJOS QUE SUPEREN LOS 2 METROS DE ALTURA</td></tr><tr><td colspan="7" class="blue-subtitle">ESTE ANEXO ES VÁLIDO SOLAMENTE PARA EL DÍA QUE SE EFECTÚA EL TRABAJO</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Descripción del trabajo</td></tr><tr><td rowspan="2"></td><td rowspan="2" class="blue-label">Fecha de Emisión<br><input type="date"></td><td class="blue-label">Desde: Hora<br><input type="time"></td><td rowspan="2"><input type="text"></td><td class="blue-label">Ubicación/Lugar de trabajo<br><input type="text"></td><td class="blue-label">Obra o Zona<br><input type="text"></td><td rowspan="2" class="blue-label">Jefe de Trabajo<br><input type="text"></td></tr><tr><td class="blue-label">Hasta: Hora<br><input type="time"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td></td><td colspan="4" rowspan="2" class="large-cell"><b>Alcance del Trabajo a desarrollarse:</b><br><textarea></textarea></td><td class="blue-label">Licencia Trabajo N°</td><td><input type="text"></td></tr><tr><td></td><td class="blue-label">Permiso de Trabajo General N°</td><td><input type="text"></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">TRABAJO EN ALTURA</td></tr><tr><td></td><td colspan="3"><div class="check-row"><span>La supervisión permanecerá durante los trabajos.</span><input type="checkbox"></div><div class="check-row"><span>El equipamiento para rescate se encuentra en el lugar.</span><input type="checkbox"></div><div class="check-row"><span>Está limitado el acceso de personas al área de trabajo.</span><input type="checkbox"></div></td><td colspan="3"><div class="check-row"><span>Se controló el arnés anti caídas.</span><input type="checkbox"></div><div class="check-row"><span>El personal involucrado conoce los riesgos y medidas de control.</span><input type="checkbox"></div><div class="check-row"><span>Los factores meteorológicos permiten realizar el trabajo.</span><input type="checkbox"></div></td></tr><tr><td class="section-number">3</td><td colspan="3" class="section-heading">ANDAMIOS</td><td colspan="3" class="section-heading">PLATAFORMA DE TRABAJO</td></tr><tr><td></td><td colspan="3"><div class="check-row"><span>Los andamios son estables.</span><input type="checkbox"></div><div class="check-row"><span>El andamio está asegurado correctamente.</span><input type="checkbox"></div><div class="check-row"><span>Los andamios están nivelados.</span><input type="checkbox"></div><div class="check-row"><span>Todos los trabajadores poseen arnés.</span><input type="checkbox"></div><div class="check-row"><span>Se revisó la rigidez y estabilidad de los andamios.</span><input type="checkbox"></div><div class="check-row"><span>El personal ha recibido instrucción específica.</span><input type="checkbox"></div><div class="check-row"><span>Los trabajadores están entrenados en armado de andamios.</span><input type="checkbox"></div><div class="check-row"><span>Se dispone de una caja para colocar herramientas.</span><input type="checkbox"></div><div class="check-row"><span>Guardapiés y barandales en buen estado.</span><input type="checkbox"></div><div class="check-row"><span>Existen buenos puntos de anclaje.</span><input type="checkbox"></div><div class="check-row"><span>Es un andamio rodante.</span><input type="checkbox"></div><div class="check-row"><span>Se requieren redes de seguridad.</span><input type="checkbox"></div></td><td colspan="3"><div class="check-row"><span>Cuenta con certificación vigente.</span><input type="checkbox"></div><div class="check-row"><span>Canasta o barquilla en buen estado.</span><input type="checkbox"></div><div class="check-row"><span>Pluma extensible en buen estado.</span><input type="checkbox"></div><div class="check-row"><span>Posee alarma de sonido.</span><input type="checkbox"></div><div class="check-row"><span>Bomba eléctrica y sistema de bajada de emergencia.</span><input type="checkbox"></div><div class="check-row"><span>Estructura en buen estado.</span><input type="checkbox"></div><div class="check-row"><span>Puntos de anclaje para arnés.</span><input type="checkbox"></div><div class="check-row"><span>Doble comandos o mando superior.</span><input type="checkbox"></div><div class="check-row"><span>Botón parada de emergencia.</span><input type="checkbox"></div><div class="check-row"><span>Cuenta con PAT.</span><input type="checkbox"></div><div class="check-row"><span>Posee estabilizadores.</span><input type="checkbox"></div><div class="check-row"><span>Otra.</span><input type="checkbox"></div></td></tr><tr><td class="section-number">4</td><td colspan="6" class="section-heading">OBSERVACIONES</td></tr><tr><td></td><td colspan="6" class="obs"><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div><div class="right"><button class="btn soft" onclick="window.print()">Imprimir / PDF</button></div></div></div></div>
+
+    <div class="card anexo-permiso" id="anexo3" style="margin-top:16px"><div class="head"><div><h2>Anexo III · Izaje</h2><div class="subtle">Lista de verificación de izaje.</div></div><span class="pill">Anexo III</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="7" class="blue-title">LISTA DE VERIFICACIÓN DE IZAJE</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Descripción del trabajo</td></tr><tr><td></td><td class="blue-label">Fecha de Emisión<br><input type="date"></td><td class="blue-label">Desde Hora<br><input type="time"></td><td class="blue-label">Hasta Hora<br><input type="time"></td><td class="blue-label">Ubicación/Lugar<br><input type="text"></td><td class="blue-label">Obra o Zona<br><input type="text"></td><td class="blue-label">Jefe de Trabajo<br><input type="text"></td></tr><tr><td></td><td colspan="4" class="large-cell"><b>Alcance del Trabajo a desarrollarse:</b><br><textarea></textarea></td><td class="blue-label">Licencia Trabajo N°<br><input type="text"></td><td class="blue-label">Permiso General N°<br><input type="text"></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">IZAJE</td></tr><tr><td></td><td colspan="6"><div class="check-row"><span>Se cuenta con plan de izaje carga superior 4000 kg.</span><input type="checkbox"></div><div class="check-row"><span>Condiciones climáticas seguras para la operación.</span><input type="checkbox"></div><div class="check-row"><span>Se realizó control del equipo con evidencia.</span><input type="checkbox"></div><div class="check-row"><span>Personal mínimo disponible: operador, señalero, eslingador.</span><input type="checkbox"></div><div class="check-row"><span>Zona de maniobra libre de obstáculos y señalizada.</span><input type="checkbox"></div><div class="check-row"><span>Zona libre de interferencias eléctricas.</span><input type="checkbox"></div><div class="check-row"><span>ATS presente y conocido por involucrados.</span><input type="checkbox"></div><div class="check-row"><span>Certificaciones disponibles en sitio.</span><input type="checkbox"></div><div class="check-row"><span>Tabla y capacidad de carga visible.</span><input type="checkbox"></div><div class="check-row"><span>Estabilizadores extendidos y con apoyo.</span><input type="checkbox"></div><div class="check-row"><span>Prueba de funcionamiento realizada.</span><input type="checkbox"></div></td></tr><tr><td class="section-number">3</td><td colspan="6" class="section-heading">OBSERVACIONES</td></tr><tr><td></td><td colspan="6" class="obs"><textarea></textarea></td></tr><tr><td class="section-number">4</td><td colspan="6" class="section-heading">CONFORMIDAD DE PARTICIPANTES</td></tr><tr><td></td><td>Personal</td><td>Firma</td><td>Aclaración</td><td>DNI</td><td colspan="2">Rol</td></tr><tr><td></td><td>Operador</td><td></td><td></td><td></td><td colspan="2"></td></tr><tr><td></td><td>Supervisor/Jefe</td><td></td><td></td><td></td><td colspan="2"></td></tr><tr><td></td><td>Señalero/Eslingador</td><td></td><td></td><td></td><td colspan="2"></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
+
+    <div class="card anexo-permiso" id="anexo4" style="margin-top:16px"><div class="head"><div><h2>Anexo IV · Trabajos con Tensión</h2><div class="subtle">Lista de verificación para trabajos con tensión.</div></div><span class="pill">Anexo IV</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="8" class="blue-title">LISTA DE VERIFICACIÓN PARA TRABAJOS CON TENSIÓN</td></tr><tr><td class="section-number">1</td><td colspan="7" class="section-heading">Descripción del trabajo</td></tr><tr><td></td><td class="blue-label">Fecha Emisión</td><td class="blue-label">Desde Hora</td><td class="blue-label">Hasta Hora</td><td class="blue-label">Ubicación/Lugar</td><td class="blue-label">Obra o Zona</td><td class="blue-label">Jefe de Trabajo</td><td class="blue-label">Licencia / Permiso</td></tr><tr><td></td><td><input type="date"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td></td><td colspan="7" class="large-cell"><b>Alcance del Trabajo a desarrollarse:</b><textarea></textarea></td></tr><tr><td class="section-number">2</td><td colspan="7" class="section-heading">Nivel de tensión y barreras iniciales</td></tr><tr><td></td><td colspan="3">Instalación de Baja tensión (BT) &lt; 1 kV <input type="checkbox"><br>Instalación de Media Tensión (MT) &gt; 1kV y ≤ 33/35 kV <input type="checkbox"><br>Instalación de Alta Tensión (AT) &gt; 33/35 kV y ≤ 220 kV <input type="checkbox"></td><td colspan="2">Apto de salud <input type="checkbox"><br>Ficha de habilitación <input type="checkbox"></td><td colspan="2">Trabajo a distancia <input type="checkbox"><br>Trabajo a contacto <input type="checkbox"></td></tr><tr><td class="section-number">3</td><td colspan="7" class="section-heading">Tarea a Realizar</td></tr><tr><td></td><td colspan="4">Cambio de aisladores <input type="checkbox"><br>Apertura o cierre de puentes <input type="checkbox"><br>Perfilado de aisladores <input type="checkbox"><br>Tala o rebaje de árboles <input type="checkbox"><br>Reparación de Hilos de Guardia <input type="checkbox"><br>Libranza de línea de transmisión <input type="checkbox"><br>Otra: <input type="text"></td><td colspan="3">Reemplazo y montaje de morsetos <input type="checkbox"><br>Reemplazo de porta fusibles <input type="checkbox"><br>Preventivo de reconectadores/seccionadores <input type="checkbox"><br>Conexión/desconexión cable de bajada <input type="checkbox"><br>Montaje de Amortiguadores <input type="checkbox"><br>Procedimiento operativo N° <input type="text"></td></tr><tr><td class="section-number">4</td><td colspan="7" class="section-heading">Personal que Interviene</td></tr><tr><td></td><td>Función</td><td>Nombre</td><td>Habilitación</td><td>Vencimiento</td><td>Firma</td><td colspan="2">Descripción de funciones</td></tr><tr><td></td><td>Jefe de Trabajo</td><td></td><td></td><td></td><td></td><td colspan="2">Habilita a ejecutar y supervisar TcT</td></tr><tr><td></td><td>Ejecutante N°1</td><td></td><td></td><td></td><td></td><td colspan="2">Ejecuta TcT bajo supervisión</td></tr><tr><td></td><td>Ejecutante N°2</td><td></td><td></td><td></td><td></td><td colspan="2"></td></tr><tr><td></td><td>Auxiliar</td><td></td><td></td><td></td><td></td><td colspan="2">Tareas auxiliares bajo supervisión</td></tr><tr><td class="section-number">5</td><td colspan="7" class="section-heading">Medidas Preventivas</td></tr><tr><td></td><td colspan="4"><div class="check-row"><span>Se realizó ATS.</span><input type="checkbox"></div><div class="check-row"><span>ATS presente en el lugar.</span><input type="checkbox"></div><div class="check-row"><span>Condiciones atmosféricas permiten TcT.</span><input type="checkbox"></div><div class="check-row"><span>Distancias seguras conocidas.</span><input type="checkbox"></div><div class="check-row"><span>Área delimitada y carteles colocados.</span><input type="checkbox"></div><div class="check-row"><span>Procedimiento y equipo de rescate disponible.</span><input type="checkbox"></div></td><td colspan="3"><div class="check-row"><span>Inspección visual realizada.</span><input type="checkbox"></div><div class="check-row"><span>EPP adecuados y controlados.</span><input type="checkbox"></div><div class="check-row"><span>Herramientas certificadas.</span><input type="checkbox"></div><div class="check-row"><span>Casco, calzado, protección ocular/facial.</span><input type="checkbox"></div><div class="check-row"><span>Mangas/guantes dieléctricos.</span><input type="checkbox"></div><div class="check-row"><span>Arnés y comunicación.</span><input type="checkbox"></div></td></tr><tr><td class="section-number">6</td><td colspan="7" class="section-heading">Observaciones</td></tr><tr><td></td><td colspan="7" class="obs"><textarea></textarea></td></tr><tr><td class="section-number">7</td><td colspan="7" class="section-heading">Datos de los medios de elevación a utilizar</td></tr><tr><td></td><td>Equipo <input type="text"></td><td>N° Interno <input type="text"></td><td colspan="2">Escaleras <input type="text"></td><td colspan="3">Fecha certificación / Ensayos / Vencimientos <input type="text"></td></tr><tr><td class="section-number">8</td><td colspan="7" class="section-heading">Trabajo en conjunto con otras cuadrillas de TCT</td></tr><tr><td></td><td colspan="7">¿Requiere participación de otras cuadrillas? SI <input type="checkbox"> NO <input type="checkbox"></td></tr><tr><td class="section-number">9</td><td colspan="7" class="section-heading">Firmas</td></tr><tr><td></td><td colspan="3">Responsable de la instalación</td><td colspan="4">Habilitante del trabajo</td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
+
+    <div class="card anexo-permiso" id="anexo5" style="margin-top:16px"><div class="head"><div><h2>Anexo V · Excavaciones</h2><div class="subtle">Lista de verificación para excavaciones menores y mayores a 1,20 m.</div></div><span class="pill">Anexo V</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="7" class="blue-title">LISTA DE VERIFICACIÓN PARA EXCAVACIONES MENORES Y MAYORES A 1.20 mts</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Descripción del trabajo</td></tr><tr><td rowspan="2"></td><td rowspan="2" class="blue-label">Fecha de Emisión<br><input type="date"></td><td class="blue-label">Desde: Hora<br><input type="time"></td><td rowspan="2"><input type="text"></td><td class="blue-label">Ubicación/Lugar<br><input type="text"></td><td class="blue-label">Obra o Zona<br><input type="text"></td><td rowspan="2" class="blue-label">Jefe de Trabajo<br><input type="text"></td></tr><tr><td class="blue-label">Hasta: Hora<br><input type="time"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td></td><td colspan="4" rowspan="2" class="large-cell"><b>Alcance del Trabajo a desarrollarse:</b><textarea></textarea></td><td class="blue-label">Licencia Trabajo N°</td><td><input type="text"></td></tr><tr><td></td><td class="blue-label">Permiso de Trabajo General N°</td><td><input type="text"></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">EXCAVACIONES</td></tr><tr><td></td><td colspan="6"><div class="check-row"><span>Las condiciones del terreno se evaluaron antes de iniciar las tareas.</span><input type="checkbox"></div><div class="check-row"><span>Se recomienda realizar cateos previos.</span><input type="checkbox"></div><div class="check-row"><span>Se verificaron interferencias de la zona.</span><input type="checkbox"></div><div class="check-row"><span>Se proporcionan accesos y egresos seguros.</span><input type="checkbox"></div><div class="check-row"><span>Escaleras superan 1 m del borde y están fijadas.</span><input type="checkbox"></div><div class="check-row"><span>Excavación iluminada.</span><input type="checkbox"></div><div class="check-row"><span>Zona señalizada.</span><input type="checkbox"></div><div class="check-row"><span>Método mecánico.</span><input type="checkbox"></div><div class="check-row"><span>Método manual.</span><input type="checkbox"></div><div class="check-row"><span>Acopio a mínimo 2 m del borde.</span><input type="checkbox"></div><div class="check-row"><span>Topes de seguridad colocados.</span><input type="checkbox"></div><div class="check-row"><span>Trabajadores a 1,80 m con arnés y soga guía.</span><input type="checkbox"></div><div class="check-row"><span>Zona de circulación de equipos definida.</span><input type="checkbox"></div><div class="check-row"><span>Procedimiento de rescate disponible.</span><input type="checkbox"></div><div class="check-row"><span>Personal capacitado.</span><input type="checkbox"></div><div class="check-row"><span>Personal vigía.</span><input type="checkbox"></div><div class="check-row"><span>Se requiere entibamiento de zanja.</span><input type="checkbox"></div><div class="check-row"><span>Taludes conforme norma o diseño.</span><input type="checkbox"></div><div class="check-row"><span>Se requieren rampas de acceso.</span><input type="checkbox"></div></td></tr><tr><td class="section-number">3</td><td colspan="6" class="section-heading">OBSERVACIONES</td></tr><tr><td></td><td colspan="6" class="obs"><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
+
+    <div class="card anexo-permiso" id="anexo6" style="margin-top:16px"><div class="head"><div><h2>Anexo VI · Espacios Confinados</h2><div class="subtle">Lista de verificación de espacios confinados y atmósfera explosiva.</div></div><span class="pill">Anexo VI</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="7" class="blue-title">LISTA DE VERIFICACIÓN DE ESPACIOS CONFINADOS</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Descripción del trabajo</td></tr><tr><td></td><td class="blue-label">Fecha Emisión<br><input type="date"></td><td class="blue-label">Desde Hora<br><input type="time"></td><td class="blue-label">Hasta Hora<br><input type="time"></td><td class="blue-label">Ubicación/Lugar<br><input type="text"></td><td class="blue-label">Obra o Zona<br><input type="text"></td><td class="blue-label">Jefe de Trabajo<br><input type="text"></td></tr><tr><td></td><td colspan="4" class="large-cell"><b>Alcance del Trabajo a desarrollarse:</b><textarea></textarea></td><td class="blue-label">Licencia Trabajo N°<br><input type="text"></td><td class="blue-label">Permiso General N°<br><input type="text"></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">ESPACIOS CONFINADOS</td></tr><tr><td></td><td colspan="6"><div class="check-row"><span>Condiciones del terreno evaluadas.</span><input type="checkbox"></div><div class="check-row"><span>Personal con aptitud física requerida.</span><input type="checkbox"></div><div class="check-row"><span>Se comunicó el inicio a involucrados.</span><input type="checkbox"></div><div class="check-row"><span>Inspección previa del sector.</span><input type="checkbox"></div><div class="check-row"><span>Medición de atmósfera explosiva requerida.</span><input type="checkbox"></div><div class="check-row"><span>Existe deficiencia de oxígeno.</span><input type="checkbox"></div><div class="check-row"><span>Ventilación forzada requerida.</span><input type="checkbox"></div><div class="check-row"><span>Ventilación natural.</span><input type="checkbox"></div><div class="check-row"><span>Libre de sustancias inflamables o tóxicas.</span><input type="checkbox"></div><div class="check-row"><span>Conexiones inspeccionadas por posibles fugas.</span><input type="checkbox"></div><div class="check-row"><span>Comunicación permanente.</span><input type="checkbox"></div><div class="check-row"><span>Se requiere vigía.</span><input type="checkbox"></div><div class="check-row"><span>Equipos y herramientas inspeccionados.</span><input type="checkbox"></div><div class="check-row"><span>EPP en condiciones.</span><input type="checkbox"></div><div class="check-row"><span>Riesgos eléctricos controlados.</span><input type="checkbox"></div><div class="check-row"><span>Extintor disponible.</span><input type="checkbox"></div><div class="check-row"><span>Fichas de seguridad disponibles.</span><input type="checkbox"></div><div class="check-row"><span>Equipo de respiración autónoma requerido.</span><input type="checkbox"></div><div class="check-row"><span>Señalización correspondiente.</span><input type="checkbox"></div><div class="check-row"><span>Procedimiento de rescate.</span><input type="checkbox"></div><div class="check-row"><span>Equipo de rescate acorde.</span><input type="checkbox"></div></td></tr><tr><td class="section-number">3</td><td colspan="6" class="section-heading">ATMÓSFERA EXPLOSIVA</td></tr><tr><td></td><td colspan="2">¿Se requiere medición continua? SI <input type="checkbox"> NO <input type="checkbox"><br>Equipo: <input type="text"><br>Fecha de calibración: <input type="date"></td><td colspan="4"><table class="excel-table"><tr><td>Hora</td><td>% Explosividad</td><td>% Oxígeno 19.5 a 23</td><td>Observación</td></tr><tr><td><input type="time"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td><input type="time"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td><input type="time"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr></table></td></tr><tr><td class="section-number">4</td><td colspan="6" class="section-heading">OBSERVACIONES</td></tr><tr><td></td><td colspan="6" class="obs"><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
+
+
+</section>
+
+@* ATS *@
+<section class="view" id="ats"><div class="card"><div class="head"><div><h2>ATS · Análisis de Trabajo Seguro</h2><div class="subtle">Datos principales, equipos, EPP, matriz de peligros y accesos finales.</div></div><span class="pill">ATS</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="7" class="blue-title">ANÁLISIS DE TRABAJO SEGURO (ATS)</td></tr><tr><td class="blue-label">Responsable Grupo</td><td><input type="text"></td><td class="blue-label">OT / Permiso N°</td><td><input type="text"></td><td class="blue-label">Lugar</td><td><input type="text"></td><td class="blue-label">Fecha Inicio<br><input type="date"></td></tr><tr><td class="blue-label">Hora Inicio</td><td><input type="time"></td><td class="blue-label">Tarea a realizar</td><td colspan="4"><textarea></textarea></td></tr><tr><td class="blue-label">Se paralizaron tareas por</td><td colspan="6">Viento <input type="checkbox"> Lluvia <input type="checkbox"> Tormenta eléctrica <input type="checkbox"> Condición o acto inseguro <input type="checkbox"> Fecha <input type="date"> Hora <input type="time"></td></tr><tr><td colspan="7" class="section-heading">Equipos, Máquinas y Herramientas</td></tr><tr><td colspan="7"><div class="grid grid-4"><label>Camionetas <input type="checkbox"></label><label>Camiones <input type="checkbox"></label><label>Hidrogrúa <input type="checkbox"></label><label>Grúa <input type="checkbox"></label><label>Tractores <input type="checkbox"></label><label>Máquinas viales <input type="checkbox"></label><label>Sogas <input type="checkbox"></label><label>Barquillas <input type="checkbox"></label><label>Plataformas elevadoras <input type="checkbox"></label><label>Hormigonera <input type="checkbox"></label><label>Grupo electrógeno <input type="checkbox"></label><label>Equipos de soldar <input type="checkbox"></label><label>Eslingas/fajas/grilletes <input type="checkbox"></label><label>Aparejos <input type="checkbox"></label><label>Escaleras <input type="checkbox"></label><label>Andamios <input type="checkbox"></label><label>Herr. Manuales <input type="checkbox"></label><label>Herr. Eléctricas <input type="checkbox"></label><label>Herr. Neumáticas <input type="checkbox"></label><label>Otros <input type="checkbox"></label></div></td></tr><tr><td colspan="7" class="section-heading">Elementos de Protección Personal y Colectiva</td></tr><tr><td colspan="7"><div class="grid grid-4"><label>Casco y mentonera <input type="checkbox"></label><label>Anteojos <input type="checkbox"></label><label>Botines <input type="checkbox"></label><label>Guantes cuero <input type="checkbox"></label><label>Protección auditiva <input type="checkbox"></label><label>Protección respiratoria <input type="checkbox"></label><label>Arnés completo <input type="checkbox"></label><label>Señalización <input type="checkbox"></label><label>Extintores <input type="checkbox"></label><label>Puesta a tierra <input type="checkbox"></label><label>Comunicación VHF <input type="checkbox"></label><label>Kit antiderrame <input type="checkbox"></label></div></td></tr><tr><td colspan="7" class="section-heading">Análisis de Trabajo Seguro</td></tr><tr><td class="blue-label" colspan="2">Pasos Básicos</td><td class="blue-label" colspan="2">Peligros Asociados</td><td class="blue-label" colspan="3">Medidas Preventivas</td></tr><tr><td colspan="2" rowspan="12"><textarea></textarea></td><td colspan="2">Incidentes de tránsito</td><td colspan="3">Respetar leyes de tránsito</td></tr><tr><td colspan="2">Atrapamientos / golpes</td><td colspan="3">Verificar herramientas y equipos</td></tr><tr><td colspan="2">Caídas a nivel</td><td colspan="3">Orden, limpieza y señalización</td></tr><tr><td colspan="2">Caídas en altura</td><td colspan="3">Anexo correspondiente y EPP</td></tr><tr><td colspan="2">Proyección de partículas</td><td colspan="3">Uso de protección ocular/facial</td></tr><tr><td colspan="2">Contacto eléctrico</td><td colspan="3">Consignación, distancias y puesta a tierra</td></tr><tr><td colspan="2">Incendio</td><td colspan="3">Extintores disponibles</td></tr><tr><td colspan="2">Derrames</td><td colspan="3">Kit antiderrame y control ambiental</td></tr><tr><td colspan="2">Espacios confinados</td><td colspan="3">Vigía, medición y rescate</td></tr><tr><td colspan="2">Sobre-esfuerzos</td><td colspan="3">Técnica segura de levantamiento</td></tr><tr><td colspan="2">Sustancias peligrosas</td><td colspan="3">Hoja de seguridad SGA</td></tr><tr><td colspan="2">Derrumbes</td><td colspan="3">Control de taludes y bordes</td></tr><tr><td colspan="7" class="section-heading">Charla de Seguridad de 5 minutos / Personal / Medio Ambiente</td></tr><tr><td colspan="3">Tema tratado: <input type="text"></td><td colspan="2">Ubicación: <input type="text"></td><td colspan="2">Fecha: <input type="date"></td></tr><tr><td colspan="7" class="obs"><b>Recomendaciones SySO / Medio Ambiente:</b><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><a class="btn" href="#">Lectura Charla de 5 minutos</a><a class="btn secondary" href="#">Registro de residuos</a><button class="btn soft open-token">Firmar ATS</button></div></div></div></div></section>
+
+</div>
+<div class="modal-bg" id="tokenModal"><div class="modal"><div class="modal-head">Firma con Token <button class="close" onclick="closeToken()">×</button></div><div class="modal-body"><div class="field"><label>Contraseña / Token</label><input type="password" id="tokenInput" placeholder="Ingresar contraseña"></div><div class="toolbar" style="margin-top:16px"><div class="right"><button class="btn secondary" onclick="closeToken()">Cancelar</button><button class="btn" onclick="confirmToken()">Confirmar firma</button></div></div></div></div></div>
+<script>
+ const tabButtons=document.querySelectorAll('.tab-btn');const views=document.querySelectorAll('.view');function activateTab(id){tabButtons.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));views.forEach(v=>v.classList.toggle('active',v.id===id));window.scrollTo({top:0,behavior:'smooth'});}tabButtons.forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));document.querySelectorAll('.jump').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.target)));function openToken(){document.getElementById('tokenModal').classList.add('show');document.getElementById('tokenInput').value='';}function closeToken(){document.getElementById('tokenModal').classList.remove('show');}function confirmToken(){const t=document.getElementById('tokenInput').value.trim();if(!t){alert('Ingresá la contraseña/token para firmar.');return;}alert('Firma registrada correctamente (simulación).');closeToken();}document.querySelectorAll('.open-token').forEach(b=>b.addEventListener('click',openToken));document.getElementById('tokenModal').addEventListener('click',e=>{if(e.target.id==='tokenModal')closeToken();});
+
+ //MANEJO DE ANEXOS
+  document.querySelectorAll('.anexo-check').forEach(check => {
+    check.addEventListener('change', function () {
+      const anexo = document.getElementById(this.dataset.anexo);
+        if (!anexo) return;
+        anexo.style.display = this.checked ? '' : 'none';
     });
-    const closeModal = () => modal.classList.remove('show');
-    document.getElementById('closeToken').addEventListener('click', closeModal);
-    document.getElementById('cancelToken').addEventListener('click', closeModal);
-    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
-    document.getElementById('confirmToken').addEventListener('click', ()=>{
-      if(!tokenInput.value.trim()){ alert('Introducí la contraseña para firmar.'); return; }
-      alert('Firma registrada correctamente (simulación).');
-      closeModal();
-    });
+ });
 
- function abrirModal() {
-                document.getElementById("modalCrearTarea").classList.add("show");
-                document.body.classList.add("modal-open");
-            }
-
-            function cerrarModalTarea() {
-                document.getElementById("modalCrearTarea").classList.remove("show");
-                document.body.classList.remove("modal-open");
-            }
-
-              
-  </script>
+</script>
 </body>
 </html>
+

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
 using PermisosTrabajo.Data;
 using PermisosTrabajo.DTOs;
 using PermisosTrabajo.Interfaces;
@@ -15,6 +16,7 @@ namespace PermisosTrabajo.Pages
 
         public List<PermisoTrabajoViewModel> Permisos { get; set; } = new();
         public List<TareaListadoDto> Tareas { get; set; } = new();
+        public List<AnexoESOCategoriaConItems> CategoriasESO { get; set; } = new();
 
         public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, AppDbContext dbContext)
         {
@@ -54,6 +56,31 @@ namespace PermisosTrabajo.Pages
 
             // Obtener tareas planificadas
             Tareas = await _tareaService.ObtenerTodasAsync();
+
+            // Obtener categorías ESO con sus ítems ordenados
+            var categoriasConItems = await _dbContext.AnexoESOCategorias
+                .AsNoTracking()
+                .Where(c => c.Orden > 0)
+                .OrderBy(c => c.Orden)
+                .ToListAsync();
+
+            var todosLosItems = await _dbContext.AnexoESOItems
+                .AsNoTracking()
+                .OrderBy(i => i.Orden)
+                .ToListAsync();
+
+            CategoriasESO = categoriasConItems
+                .Select(c => new AnexoESOCategoriaConItems
+                {
+                    Id = c.Id,
+                    Nombre = c.Nombre,
+                    Icono = c.Icono,
+                    Orden = c.Orden,
+                    Items = todosLosItems
+                        .Where(i => i.CategoriaEsoId == c.Id)
+                        .ToList()
+                })
+                .ToList();
         }
     }
 
@@ -71,5 +98,14 @@ namespace PermisosTrabajo.Pages
         public int EstadoId { get; set; }
         public string Estado { get; set; } = "";
         public DateTime Fecha { get; set; }
+    }
+
+    public class AnexoESOCategoriaConItems
+    {
+        public int Id { get; set; }
+        public string Nombre { get; set; } = "";
+        public string? Icono { get; set; }
+        public int Orden { get; set; }
+        public List<AnexoESOItem> Items { get; set; } = new();
     }
 }

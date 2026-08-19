@@ -193,17 +193,1898 @@
         </label>
     </div>
 
-    <div class="card anexo-permiso" id="anexo1" style="margin-top:16px"><div class="head"><div><h2>Anexo I · Bloqueo y Etiquetado de Energías</h2><div class="subtle">Solicitud de autorización, entrega, recepción y normalización.</div></div><span class="pill">Anexo I</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="7" class="blue-title">GESTIÓN DE PERMISO DE TRABAJO - ANEXO I BLOQUEO Y ETIQUETADO DE ENERGÍAS</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Solicitud de autorización de trabajos especiales</td></tr><tr><td></td><td class="blue-label">Tipo de trabajo</td><td><select>@if (Model.TiposTrabajo != null && Model.TiposTrabajo.Any()){@foreach (var tipo in Model.TiposTrabajo){<option value="@tipo.Id">@tipo.Nombre</option>}}</select></td><td class="blue-label">Estado del equipo</td><td><select>@if (Model.EstadosEquipo != null && Model.EstadosEquipo.Any()){@foreach (var estado in Model.EstadosEquipo){<option value="@estado.Id">@estado.Nombre</option>}}</select></td><td class="blue-label">Solicitado para el día</td><td><input type="date"></td></tr><tr><td></td><td class="blue-label">Lugar de trabajo</td><td colspan="3"><select>@if (Model.LugaresTrabajo != null && Model.LugaresTrabajo.Any()){@foreach (var lugar in Model.LugaresTrabajo){<option value="@lugar.Id">@lugar.Nombre</option>}}</select></td><td class="blue-label">Horario</td><td><input type="text"></td></tr><tr><td></td><td colspan="6"><b>Automatismos a deshabilitar:</b><br><textarea placeholder="DAD / DAG / PRB / Automatismos según corresponda."></textarea></td></tr><tr><td></td><td class="blue-label">Análisis de riesgo</td><td>Con Riesgo <input type="checkbox"> Sin Riesgo <input type="checkbox"></td><td colspan="4"><b>Descripción del riesgo:</b><br><textarea></textarea></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">Condiciones de entrega de equipos</td></tr><tr><td></td><td colspan="6"><div class="grid grid-3">@if (Model.CondicionesEntrega != null && Model.CondicionesEntrega.Any()){@foreach (var condicion in Model.CondicionesEntrega){<label>@condicion.Descripcion <input type="checkbox" value="@condicion.Id"></label>}}</div></td></tr><tr><td></td><td class="blue-label">Licencia CTR N°</td><td><input type="text"></td><td class="blue-label">Fecha inicio</td><td><input type="date"></td><td class="blue-label">Hora inicio</td><td><input type="time"></td></tr><tr><td></td><td colspan="3">Responsable de Maniobras: <input type="text"></td><td colspan="3">Responsable de Trabajo: <input type="text"></td></tr><tr><td class="section-number">3</td><td colspan="6" class="section-heading">Finalización</td></tr><tr><td></td><td class="blue-label">Fecha finalización</td><td><input type="date"></td><td class="blue-label">Hora finalización</td><td><input type="time"></td><td colspan="2">Tierras adicionales retiradas <input type="checkbox"></td></tr><tr><td></td><td colspan="6" class="obs"><b>Observaciones:</b><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
+    <div class="card anexo-permiso" id="anexo1" style="margin-top:16px">
+        <div class="head">
+            <div>
+                <h2>
+                    Anexo I · Bloqueo y Etiquetado de Energías
+                </h2>
+                <div class="subtle">
+                    Solicitud de autorización, entrega, recepción y normalización.
+                </div>
+            </div>
+            <span class="pill">
+                Anexo I
+            </span>
+        </div>
+        <div class="body">
+            <div class="sheet-wrap">
+                <table class="sheet">
+                    <tr>
+                        <td colspan="7" class="blue-title">
+                            GESTIÓN DE PERMISO DE TRABAJO - ANEXO I BLOQUEO Y ETIQUETADO DE ENERGÍAS
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            1
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            Solicitud de autorización de trabajos especiales
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td class="blue-label">
+                            Tipo de trabajo
+                        </td>
+                        <td>
+                            <select>
+                                @if (Model.TiposTrabajo != null && Model.TiposTrabajo.Any()){@foreach (var tipo in Model.TiposTrabajo){
+                                <option value="@tipo.Id">
+                                    @tipo.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td class="blue-label">
+                            Estado del equipo
+                        </td>
+                        <td>
+                            <select>
+                                @if (Model.EstadosEquipo != null && Model.EstadosEquipo.Any()){@foreach (var estado in Model.EstadosEquipo){
+                                <option value="@estado.Id">
+                                    @estado.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td class="blue-label">
+                            Solicitado para el día
+                        </td>
+                        <td>
+                            <input type="date">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td class="blue-label">
+                            Lugar de trabajo
+                        </td>
+                        <td colspan="3">
+                            <select>
+                                @if (Model.LugaresTrabajo != null && Model.LugaresTrabajo.Any()){@foreach (var lugar in Model.LugaresTrabajo){
+                                <option value="@lugar.Id">
+                                    @lugar.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td class="blue-label">
+                            Horario
+                        </td>
+                        <td>
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="6">
+                            <b>
+                                Automatismos a deshabilitar:
+                            </b>
+                            <br>
+                            <textarea placeholder="DAD / DAG / PRB / Automatismos según corresponda.">
+                            </textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td class="blue-label">
+                            Análisis de riesgo
+                        </td>
+                        <td>
+                            Con Riesgo
+                            <input type="checkbox">
+                            Sin Riesgo
+                            <input type="checkbox">
+                        </td>
+                        <td colspan="4">
+                            <b>
+                                Descripción del riesgo:
+                            </b>
+                            <br>
+                            <textarea>
+                            </textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            2
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            Condiciones de entrega de equipos
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="6">
+                            <div class="grid grid-3">
+                                @if (Model.CondicionesEntrega != null && Model.CondicionesEntrega.Any()){@foreach (var condicion in Model.CondicionesEntrega){
+                                <label>
+                                    @condicion.Descripcion
+                                    <input type="checkbox" value="@condicion.Id">
+                                </label>
+                                }}
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td class="blue-label">
+                            Licencia CTR N°
+                        </td>
+                        <td>
+                            <input type="text">
+                        </td>
+                        <td class="blue-label">
+                            Fecha inicio
+                        </td>
+                        <td>
+                            <input type="date">
+                        </td>
+                        <td class="blue-label">
+                            Hora inicio
+                        </td>
+                        <td>
+                            <input type="time">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="3">
+                            Responsable de Maniobras:
+                            <input type="text">
+                        </td>
+                        <td colspan="3">
+                            Responsable de Trabajo:
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            3
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            Finalización
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td class="blue-label">
+                            Fecha finalización
+                        </td>
+                        <td>
+                            <input type="date">
+                        </td>
+                        <td class="blue-label">
+                            Hora finalización
+                        </td>
+                        <td>
+                            <input type="time">
+                        </td>
+                        <td colspan="2">
+                            Tierras adicionales retiradas
+                            <input type="checkbox">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="6" class="obs">
+                            <b>
+                                Observaciones:
+                            </b>
+                            <textarea>
+                            </textarea>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="toolbar" style="margin-top:14px">
+                <div class="left">
+                    <button class="btn">
+                        Guardar Anexo
+                    </button>
+                    <button class="btn secondary open-token">
+                        Firmar con Token
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <div class="card anexo-permiso" id="anexo2" style="margin-top:16px"><div class="head"><div><h2>Anexo II · Trabajo en Altura</h2><div class="subtle">Lista de verificación para trabajos que superen los 2 metros de altura.</div></div><span class="pill">Anexo II</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><colgroup><col style="width:24px"><col style="width:125px"><col style="width:125px"><col style="width:120px"><col style="width:205px"><col style="width:295px"><col style="width:225px"></colgroup><tr><td colspan="7" class="blue-title">LISTA DE VERIFICACIÓN DE TRABAJO EN ALTURA</td></tr><tr><td colspan="7" class="blue-subtitle">SE APLICA PARA TRABAJOS QUE SUPEREN LOS 2 METROS DE ALTURA</td></tr><tr><td colspan="7" class="blue-subtitle">ESTE ANEXO ES VÁLIDO SOLAMENTE PARA EL DÍA QUE SE EFECTÚA EL TRABAJO</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Descripción del trabajo</td></tr><tr><td rowspan="2"></td><td rowspan="2" class="blue-label">Fecha de Emisión<br><input type="date"></td><td class="blue-label">Desde: Hora<br><input type="time"></td><td rowspan="2"><input type="text"></td><td class="blue-label">Ubicación/Lugar de trabajo<br><input type="text"></td><td class="blue-label">Obra o Zona<br><input type="text"></td><td rowspan="2" class="blue-label">Jefe de Trabajo<br><input type="text"></td></tr><tr><td class="blue-label">Hasta: Hora<br><input type="time"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td></td><td colspan="4" rowspan="2" class="large-cell"><b>Alcance del Trabajo a desarrollarse:</b><br><textarea></textarea></td><td class="blue-label">Licencia Trabajo N°</td><td><input type="text"></td></tr><tr><td></td><td class="blue-label">Permiso de Trabajo General N°</td><td><input type="text"></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">TRABAJO EN ALTURA</td></tr><tr><td></td><td colspan="3">@foreach (var item in Model.AnexoIITrabajoAltura.Take(3)){<div class="check-row"><span>@item.Descripcion</span><input type="checkbox" value="@item.Id"></div>}</td><td colspan="3">@foreach (var item in Model.AnexoIITrabajoAltura.Skip(3)){<div class="check-row"><span>@item.Descripcion</span><input type="checkbox" value="@item.Id"></div>}</td></tr><tr><td class="section-number">3</td><td colspan="3" class="section-heading">ANDAMIOS</td><td colspan="3" class="section-heading">PLATAFORMA DE TRABAJO</td></tr><tr><td></td><td colspan="3">@foreach (var item in Model.AnexoIIAndamios){<div class="check-row"><span>@item.Descripcion</span><input type="checkbox" value="@item.Id"></div>}</td><td colspan="3">@foreach (var item in Model.AnexoIIPlataforma){<div class="check-row"><span>@item.Descripcion</span><input type="checkbox" value="@item.Id"></div>}</td></tr><tr><td class="section-number">4</td><td colspan="6" class="section-heading">OBSERVACIONES</td></tr><tr><td></td><td colspan="6" class="obs"><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div><div class="right"><button class="btn soft" onclick="window.print()">Imprimir / PDF</button></div></div></div></div>
+    <div class="card anexo-permiso" id="anexo2" style="margin-top:16px">
+        <div class="head">
+            <div>
+                <h2>
+                    Anexo II · Trabajo en Altura
+                </h2>
+                <div class="subtle">
+                    Lista de verificación para trabajos que superen los 2 metros de altura.
+                </div>
+            </div>
+            <span class="pill">
+                Anexo II
+            </span>
+        </div>
+        <div class="body">
+            <div class="sheet-wrap">
+                <table class="sheet">
+                    <colgroup>
+                        <col style="width:24px">
+                        <col style="width:125px">
+                        <col style="width:125px">
+                        <col style="width:120px">
+                        <col style="width:205px">
+                        <col style="width:295px">
+                        <col style="width:225px">
+                    </colgroup>
+                    <tr>
+                        <td colspan="7" class="blue-title">
+                            LISTA DE VERIFICACIÓN DE TRABAJO EN ALTURA
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="7" class="blue-subtitle">
+                            SE APLICA PARA TRABAJOS QUE SUPEREN LOS 2 METROS DE ALTURA
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="7" class="blue-subtitle">
+                            ESTE ANEXO ES VÁLIDO SOLAMENTE PARA EL DÍA QUE SE EFECTÚA EL TRABAJO
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            1
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            Descripción del trabajo
+                        </td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">
+                        </td>
+                        <td rowspan="2" class="blue-label">
+                            Fecha de Emisión
+                            <br>
+                            <input type="date">
+                        </td>
+                        <td class="blue-label">
+                            Desde: Hora
+                            <br>
+                            <input type="time">
+                        </td>
+                        <td rowspan="2">
+                            <input type="text">
+                        </td>
+                        <td class="blue-label">
+                            Ubicación/Lugar de trabajo
+                            <br>
+                            <select>
+                                @if (Model.LugaresTrabajo != null && Model.LugaresTrabajo.Any()){
+                                @foreach (var lugar in Model.LugaresTrabajo){
+                                <option value="@lugar.Id">
+                                    @lugar.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td class="blue-label">
+                            Obra o Zona
+                            <br>
+                            <select>
+                                @if (Model.Obras != null && Model.Obras.Any()){
+                                @foreach (var obra in Model.Obras){
+                                <option value="@obra.Id">
+                                    @obra.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td rowspan="2" class="blue-label">
+                            Jefe de Trabajo
+                            <br>
+                            <select>
+                                @if (Model.Supervisores != null && Model.Supervisores.Any()){
+                                @foreach (var supervisor in Model.Supervisores){
+                                <option value="@supervisor.Id">
+                                    @supervisor.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="blue-label">
+                            Hasta: Hora
+                            <br>
+                            <input type="time">
+                        </td>
+                        <td>
+                            <input type="text">
+                        </td>
+                        <td>
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="4" rowspan="2" class="large-cell">
+                            <b>
+                                Alcance del Trabajo a desarrollarse:
+                            </b>
+                            <br>
+                            <textarea>
+                            </textarea>
+                        </td>
+                        <td class="blue-label">
+                            Licencia Trabajo N°
+                        </td>
+                        <td>
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td class="blue-label">
+                            Permiso de Trabajo General N°
+                        </td>
+                        <td>
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            2
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            TRABAJO EN ALTURA
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="3">
+                            @foreach (var item in Model.AnexoIITrabajoAltura.Take(3)){
+                            <div class="check-row">
+                                <span>
+                                    @item.Descripcion
+                                </span>
+                                <input type="checkbox" value="@item.Id">
+                            </div>
+                            }
+                        </td>
+                        <td colspan="3">
+                            @foreach (var item in Model.AnexoIITrabajoAltura.Skip(3)){
+                            <div class="check-row">
+                                <span>
+                                    @item.Descripcion
+                                </span>
+                                <input type="checkbox" value="@item.Id">
+                            </div>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            3
+                        </td>
+                        <td colspan="3" class="section-heading">
+                            ANDAMIOS
+                        </td>
+                        <td colspan="3" class="section-heading">
+                            PLATAFORMA DE TRABAJO
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="3">
+                            @foreach (var item in Model.AnexoIIAndamios){
+                            <div class="check-row">
+                                <span>
+                                    @item.Descripcion
+                                </span>
+                                <input type="checkbox" value="@item.Id">
+                            </div>
+                            }
+                        </td>
+                        <td colspan="3">
+                            @foreach (var item in Model.AnexoIIPlataforma){
+                            <div class="check-row">
+                                <span>
+                                    @item.Descripcion
+                                </span>
+                                <input type="checkbox" value="@item.Id">
+                            </div>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            4
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            OBSERVACIONES
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="6" class="obs">
+                            <textarea>
+                            </textarea>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="toolbar" style="margin-top:14px">
+                <div class="left">
+                    <button class="btn">
+                        Guardar Anexo
+                    </button>
+                    <button class="btn secondary open-token">
+                        Firmar con Token
+                    </button>
+                </div>
+                <div class="right">
+                    <button class="btn soft" onclick="window.print()">
+                        Imprimir / PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <div class="card anexo-permiso" id="anexo3" style="margin-top:16px"><div class="head"><div><h2>Anexo III · Izaje</h2><div class="subtle">Lista de verificación de izaje.</div></div><span class="pill">Anexo III</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="7" class="blue-title">LISTA DE VERIFICACIÓN DE IZAJE</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Descripción del trabajo</td></tr><tr><td></td><td class="blue-label">Fecha de Emisión<br><input type="date"></td><td class="blue-label">Desde Hora<br><input type="time"></td><td class="blue-label">Hasta Hora<br><input type="time"></td><td class="blue-label">Ubicación/Lugar<br><input type="text"></td><td class="blue-label">Obra o Zona<br><input type="text"></td><td class="blue-label">Jefe de Trabajo<br><input type="text"></td></tr><tr><td></td><td colspan="4" class="large-cell"><b>Alcance del Trabajo a desarrollarse:</b><br><textarea></textarea></td><td class="blue-label">Licencia Trabajo N°<br><input type="text"></td><td class="blue-label">Permiso General N°<br><input type="text"></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">IZAJE</td></tr><tr><td></td><td colspan="6"><div class="check-row"><span>Se cuenta con plan de izaje carga superior 4000 kg.</span><input type="checkbox"></div><div class="check-row"><span>Condiciones climáticas seguras para la operación.</span><input type="checkbox"></div><div class="check-row"><span>Se realizó control del equipo con evidencia.</span><input type="checkbox"></div><div class="check-row"><span>Personal mínimo disponible: operador, señalero, eslingador.</span><input type="checkbox"></div><div class="check-row"><span>Zona de maniobra libre de obstáculos y señalizada.</span><input type="checkbox"></div><div class="check-row"><span>Zona libre de interferencias eléctricas.</span><input type="checkbox"></div><div class="check-row"><span>ATS presente y conocido por involucrados.</span><input type="checkbox"></div><div class="check-row"><span>Certificaciones disponibles en sitio.</span><input type="checkbox"></div><div class="check-row"><span>Tabla y capacidad de carga visible.</span><input type="checkbox"></div><div class="check-row"><span>Estabilizadores extendidos y con apoyo.</span><input type="checkbox"></div><div class="check-row"><span>Prueba de funcionamiento realizada.</span><input type="checkbox"></div></td></tr><tr><td class="section-number">3</td><td colspan="6" class="section-heading">OBSERVACIONES</td></tr><tr><td></td><td colspan="6" class="obs"><textarea></textarea></td></tr><tr><td class="section-number">4</td><td colspan="6" class="section-heading">CONFORMIDAD DE PARTICIPANTES</td></tr><tr><td></td><td>Personal</td><td>Firma</td><td>Aclaración</td><td>DNI</td><td colspan="2">Rol</td></tr><tr><td></td><td>Operador</td><td></td><td></td><td></td><td colspan="2"></td></tr><tr><td></td><td>Supervisor/Jefe</td><td></td><td></td><td></td><td colspan="2"></td></tr><tr><td></td><td>Señalero/Eslingador</td><td></td><td></td><td></td><td colspan="2"></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
+    <div class="card anexo-permiso" id="anexo3" style="margin-top:16px">
+        <div class="head">
+            <div>
+                <h2>
+                    Anexo III · Izaje
+                </h2>
+                <div class="subtle">
+                    Lista de verificación de izaje.
+                </div>
+            </div>
+            <span class="pill">
+                Anexo III
+            </span>
+        </div>
+        <div class="body">
+            <div class="sheet-wrap">
+                <table class="sheet">
+                    <tr>
+                        <td colspan="7" class="blue-title">
+                            LISTA DE VERIFICACIÓN DE IZAJE
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            1
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            Descripción del trabajo
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td class="blue-label">
+                            Fecha de Emisión
+                            <br>
+                            <input type="date">
+                        </td>
+                        <td class="blue-label">
+                            Desde Hora
+                            <br>
+                            <input type="time">
+                        </td>
+                        <td class="blue-label">
+                            Hasta Hora
+                            <br>
+                            <input type="time">
+                        </td>
+                        <td class="blue-label">
+                            Ubicación/Lugar
+                            <br>
+                            <select>
+                                @if (Model.LugaresTrabajo != null && Model.LugaresTrabajo.Any()){
+                                @foreach (var lugar in Model.LugaresTrabajo){
+                                <option value="@lugar.Id">
+                                    @lugar.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td class="blue-label">
+                            Obra o Zona
+                            <br>
+                            <select>
+                                @if (Model.Obras != null && Model.Obras.Any()){
+                                @foreach (var obra in Model.Obras){
+                                <option value="@obra.Id">
+                                    @obra.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td class="blue-label">
+                            Jefe de Trabajo
+                            <br>
+                            <select>
+                                @if (Model.Supervisores != null && Model.Supervisores.Any()){
+                                @foreach (var supervisor in Model.Supervisores){
+                                <option value="@supervisor.Id">
+                                    @supervisor.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="4" class="large-cell">
+                            <b>
+                                Alcance del Trabajo a desarrollarse:
+                            </b>
+                            <br>
+                            <textarea>
+                            </textarea>
+                        </td>
+                        <td class="blue-label">
+                            Licencia Trabajo N°
+                            <br>
+                            <input type="text">
+                        </td>
+                        <td class="blue-label">
+                            Permiso General N°
+                            <br>
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            2
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            IZAJE
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="6">
+                            <div class="check-row">
+                                <span>
+                                    Se cuenta con plan de izaje carga superior 4000 kg.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Condiciones climáticas seguras para la operación.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Se realizó control del equipo con evidencia.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Personal mínimo disponible: operador, señalero, eslingador.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Zona de maniobra libre de obstáculos y señalizada.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Zona libre de interferencias eléctricas.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    ATS presente y conocido por involucrados.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Certificaciones disponibles en sitio.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Tabla y capacidad de carga visible.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Estabilizadores extendidos y con apoyo.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Prueba de funcionamiento realizada.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            3
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            OBSERVACIONES
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="6" class="obs">
+                            <textarea>
+                            </textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            4
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            CONFORMIDAD DE PARTICIPANTES
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td>
+                            Personal
+                        </td>
+                        <td>
+                            Firma
+                        </td>
+                        <td>
+                            Aclaración
+                        </td>
+                        <td>
+                            DNI
+                        </td>
+                        <td colspan="2">
+                            Rol
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td>
+                            Operador
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td colspan="2">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td>
+                            Supervisor/Jefe
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td colspan="2">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td>
+                            Señalero/Eslingador
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td colspan="2">
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="toolbar" style="margin-top:14px">
+                <div class="left">
+                    <button class="btn">
+                        Guardar Anexo
+                    </button>
+                    <button class="btn secondary open-token">
+                        Firmar con Token
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <div class="card anexo-permiso" id="anexo4" style="margin-top:16px"><div class="head"><div><h2>Anexo IV · Trabajos con Tensión</h2><div class="subtle">Lista de verificación para trabajos con tensión.</div></div><span class="pill">Anexo IV</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="8" class="blue-title">LISTA DE VERIFICACIÓN PARA TRABAJOS CON TENSIÓN</td></tr><tr><td class="section-number">1</td><td colspan="7" class="section-heading">Descripción del trabajo</td></tr><tr><td></td><td class="blue-label">Fecha Emisión</td><td class="blue-label">Desde Hora</td><td class="blue-label">Hasta Hora</td><td class="blue-label">Ubicación/Lugar</td><td class="blue-label">Obra o Zona</td><td class="blue-label">Jefe de Trabajo</td><td class="blue-label">Licencia / Permiso</td></tr><tr><td></td><td><input type="date"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td></td><td colspan="7" class="large-cell"><b>Alcance del Trabajo a desarrollarse:</b><textarea></textarea></td></tr><tr><td class="section-number">2</td><td colspan="7" class="section-heading">Nivel de tensión y barreras iniciales</td></tr><tr><td></td><td colspan="3">Instalación de Baja tensión (BT) &lt; 1 kV <input type="checkbox"><br>Instalación de Media Tensión (MT) &gt; 1kV y ≤ 33/35 kV <input type="checkbox"><br>Instalación de Alta Tensión (AT) &gt; 33/35 kV y ≤ 220 kV <input type="checkbox"></td><td colspan="2">Apto de salud <input type="checkbox"><br>Ficha de habilitación <input type="checkbox"></td><td colspan="2">Trabajo a distancia <input type="checkbox"><br>Trabajo a contacto <input type="checkbox"></td></tr><tr><td class="section-number">3</td><td colspan="7" class="section-heading">Tarea a Realizar</td></tr><tr><td></td><td colspan="4">Cambio de aisladores <input type="checkbox"><br>Apertura o cierre de puentes <input type="checkbox"><br>Perfilado de aisladores <input type="checkbox"><br>Tala o rebaje de árboles <input type="checkbox"><br>Reparación de Hilos de Guardia <input type="checkbox"><br>Libranza de línea de transmisión <input type="checkbox"><br>Otra: <input type="text"></td><td colspan="3">Reemplazo y montaje de morsetos <input type="checkbox"><br>Reemplazo de porta fusibles <input type="checkbox"><br>Preventivo de reconectadores/seccionadores <input type="checkbox"><br>Conexión/desconexión cable de bajada <input type="checkbox"><br>Montaje de Amortiguadores <input type="checkbox"><br>Procedimiento operativo N° <input type="text"></td></tr><tr><td class="section-number">4</td><td colspan="7" class="section-heading">Personal que Interviene</td></tr><tr><td></td><td>Función</td><td>Nombre</td><td>Habilitación</td><td>Vencimiento</td><td>Firma</td><td colspan="2">Descripción de funciones</td></tr><tr><td></td><td>Jefe de Trabajo</td><td></td><td></td><td></td><td></td><td colspan="2">Habilita a ejecutar y supervisar TcT</td></tr><tr><td></td><td>Ejecutante N°1</td><td></td><td></td><td></td><td></td><td colspan="2">Ejecuta TcT bajo supervisión</td></tr><tr><td></td><td>Ejecutante N°2</td><td></td><td></td><td></td><td></td><td colspan="2"></td></tr><tr><td></td><td>Auxiliar</td><td></td><td></td><td></td><td></td><td colspan="2">Tareas auxiliares bajo supervisión</td></tr><tr><td class="section-number">5</td><td colspan="7" class="section-heading">Medidas Preventivas</td></tr><tr><td></td><td colspan="4"><div class="check-row"><span>Se realizó ATS.</span><input type="checkbox"></div><div class="check-row"><span>ATS presente en el lugar.</span><input type="checkbox"></div><div class="check-row"><span>Condiciones atmosféricas permiten TcT.</span><input type="checkbox"></div><div class="check-row"><span>Distancias seguras conocidas.</span><input type="checkbox"></div><div class="check-row"><span>Área delimitada y carteles colocados.</span><input type="checkbox"></div><div class="check-row"><span>Procedimiento y equipo de rescate disponible.</span><input type="checkbox"></div></td><td colspan="3"><div class="check-row"><span>Inspección visual realizada.</span><input type="checkbox"></div><div class="check-row"><span>EPP adecuados y controlados.</span><input type="checkbox"></div><div class="check-row"><span>Herramientas certificadas.</span><input type="checkbox"></div><div class="check-row"><span>Casco, calzado, protección ocular/facial.</span><input type="checkbox"></div><div class="check-row"><span>Mangas/guantes dieléctricos.</span><input type="checkbox"></div><div class="check-row"><span>Arnés y comunicación.</span><input type="checkbox"></div></td></tr><tr><td class="section-number">6</td><td colspan="7" class="section-heading">Observaciones</td></tr><tr><td></td><td colspan="7" class="obs"><textarea></textarea></td></tr><tr><td class="section-number">7</td><td colspan="7" class="section-heading">Datos de los medios de elevación a utilizar</td></tr><tr><td></td><td>Equipo <input type="text"></td><td>N° Interno <input type="text"></td><td colspan="2">Escaleras <input type="text"></td><td colspan="3">Fecha certificación / Ensayos / Vencimientos <input type="text"></td></tr><tr><td class="section-number">8</td><td colspan="7" class="section-heading">Trabajo en conjunto con otras cuadrillas de TCT</td></tr><tr><td></td><td colspan="7">¿Requiere participación de otras cuadrillas? SI <input type="checkbox"> NO <input type="checkbox"></td></tr><tr><td class="section-number">9</td><td colspan="7" class="section-heading">Firmas</td></tr><tr><td></td><td colspan="3">Responsable de la instalación</td><td colspan="4">Habilitante del trabajo</td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
+    <div class="card anexo-permiso" id="anexo4" style="margin-top:16px">
+        <div class="head">
+            <div>
+                <h2>
+                    Anexo IV · Trabajos con Tensión
+                </h2>
+                <div class="subtle">
+                    Lista de verificación para trabajos con tensión.
+                </div>
+            </div>
+            <span class="pill">
+                Anexo IV
+            </span>
+        </div>
+        <div class="body">
+            <div class="sheet-wrap">
+                <table class="sheet">
+                    <tr>
+                        <td colspan="8" class="blue-title">
+                            LISTA DE VERIFICACIÓN PARA TRABAJOS CON TENSIÓN
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            1
+                        </td>
+                        <td colspan="7" class="section-heading">
+                            Descripción del trabajo
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td class="blue-label">
+                            Fecha Emisión
+                        </td>
+                        <td class="blue-label">
+                            Desde Hora
+                        </td>
+                        <td class="blue-label">
+                            Hasta Hora
+                        </td>
+                        <td class="blue-label">
+                            Ubicación/Lugar
+                        </td>
+                        <td class="blue-label">
+                            Obra o Zona
+                        </td>
+                        <td class="blue-label">
+                            Jefe de Trabajo
+                        </td>
+                        <td class="blue-label">
+                            Licencia / Permiso
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td>
+                            <input type="date">
+                        </td>
+                        <td>
+                            <input type="time">
+                        </td>
+                        <td>
+                            <input type="time">
+                        </td>
+                        <td>
+                            <select>
+                                @if (Model.LugaresTrabajo != null && Model.LugaresTrabajo.Any()){
+                                @foreach (var lugar in Model.LugaresTrabajo){
+                                <option value="@lugar.Id">
+                                    @lugar.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td>
+                            <select>
+                                @if (Model.Obras != null && Model.Obras.Any()){
+                                @foreach (var obra in Model.Obras){
+                                <option value="@obra.Id">
+                                    @obra.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td>
+                            <select>
+                                @if (Model.Supervisores != null && Model.Supervisores.Any()){
+                                @foreach (var supervisor in Model.Supervisores){
+                                <option value="@supervisor.Id">
+                                    @supervisor.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="7" class="large-cell">
+                            <b>
+                                Alcance del Trabajo a desarrollarse:
+                            </b>
+                            <textarea>
+                            </textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            2
+                        </td>
+                        <td colspan="7" class="section-heading">
+                            Nivel de tensión y barreras iniciales
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="3">
+                            Instalación de Baja tensión (BT) &lt; 1 kV
+                            <input type="checkbox">
+                            <br>
+                            Instalación de Media Tensión (MT) &gt; 1kV y ≤ 33/35 kV
+                            <input type="checkbox">
+                            <br>
+                            Instalación de Alta Tensión (AT) &gt; 33/35 kV y ≤ 220 kV
+                            <input type="checkbox">
+                        </td>
+                        <td colspan="2">
+                            Apto de salud
+                            <input type="checkbox">
+                            <br>
+                            Ficha de habilitación
+                            <input type="checkbox">
+                        </td>
+                        <td colspan="2">
+                            Trabajo a distancia
+                            <input type="checkbox">
+                            <br>
+                            Trabajo a contacto
+                            <input type="checkbox">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            3
+                        </td>
+                        <td colspan="7" class="section-heading">
+                            Tarea a Realizar
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="4">
+                            Cambio de aisladores
+                            <input type="checkbox">
+                            <br>
+                            Apertura o cierre de puentes
+                            <input type="checkbox">
+                            <br>
+                            Perfilado de aisladores
+                            <input type="checkbox">
+                            <br>
+                            Tala o rebaje de árboles
+                            <input type="checkbox">
+                            <br>
+                            Reparación de Hilos de Guardia
+                            <input type="checkbox">
+                            <br>
+                            Libranza de línea de transmisión
+                            <input type="checkbox">
+                            <br>
+                            Otra:
+                            <input type="text">
+                        </td>
+                        <td colspan="3">
+                            Reemplazo y montaje de morsetos
+                            <input type="checkbox">
+                            <br>
+                            Reemplazo de porta fusibles
+                            <input type="checkbox">
+                            <br>
+                            Preventivo de reconectadores/seccionadores
+                            <input type="checkbox">
+                            <br>
+                            Conexión/desconexión cable de bajada
+                            <input type="checkbox">
+                            <br>
+                            Montaje de Amortiguadores
+                            <input type="checkbox">
+                            <br>
+                            Procedimiento operativo N°
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            4
+                        </td>
+                        <td colspan="7" class="section-heading">
+                            Personal que Interviene
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td>
+                            Función
+                        </td>
+                        <td>
+                            Nombre
+                        </td>
+                        <td>
+                            Habilitación
+                        </td>
+                        <td>
+                            Vencimiento
+                        </td>
+                        <td>
+                            Firma
+                        </td>
+                        <td colspan="2">
+                            Descripción de funciones
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td>
+                            Jefe de Trabajo
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td colspan="2">
+                            Habilita a ejecutar y supervisar TcT
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td>
+                            Ejecutante N°1
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td colspan="2">
+                            Ejecuta TcT bajo supervisión
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td>
+                            Ejecutante N°2
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td colspan="2">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td>
+                            Auxiliar
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td colspan="2">
+                            Tareas auxiliares bajo supervisión
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            5
+                        </td>
+                        <td colspan="7" class="section-heading">
+                            Medidas Preventivas
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="4">
+                            <div class="check-row">
+                                <span>
+                                    Se realizó ATS.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    ATS presente en el lugar.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Condiciones atmosféricas permiten TcT.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Distancias seguras conocidas.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Área delimitada y carteles colocados.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Procedimiento y equipo de rescate disponible.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                        </td>
+                        <td colspan="3">
+                            <div class="check-row">
+                                <span>
+                                    Inspección visual realizada.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    EPP adecuados y controlados.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Herramientas certificadas.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Casco, calzado, protección ocular/facial.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Mangas/guantes dieléctricos.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Arnés y comunicación.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            6
+                        </td>
+                        <td colspan="7" class="section-heading">
+                            Observaciones
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="7" class="obs">
+                            <textarea>
+                            </textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            7
+                        </td>
+                        <td colspan="7" class="section-heading">
+                            Datos de los medios de elevación a utilizar
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td>
+                            Equipo
+                            <input type="text">
+                        </td>
+                        <td>
+                            N° Interno
+                            <input type="text">
+                        </td>
+                        <td colspan="2">
+                            Escaleras
+                            <input type="text">
+                        </td>
+                        <td colspan="3">
+                            Fecha certificación / Ensayos / Vencimientos
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            8
+                        </td>
+                        <td colspan="7" class="section-heading">
+                            Trabajo en conjunto con otras cuadrillas de TCT
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="7">
+                            ¿Requiere participación de otras cuadrillas? SI
+                            <input type="checkbox">
+                            NO
+                            <input type="checkbox">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            9
+                        </td>
+                        <td colspan="7" class="section-heading">
+                            Firmas
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="3">
+                            Responsable de la instalación
+                        </td>
+                        <td colspan="4">
+                            Habilitante del trabajo
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="toolbar" style="margin-top:14px">
+                <div class="left">
+                    <button class="btn">
+                        Guardar Anexo
+                    </button>
+                    <button class="btn secondary open-token">
+                        Firmar con Token
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <div class="card anexo-permiso" id="anexo5" style="margin-top:16px"><div class="head"><div><h2>Anexo V · Excavaciones</h2><div class="subtle">Lista de verificación para excavaciones menores y mayores a 1,20 m.</div></div><span class="pill">Anexo V</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="7" class="blue-title">LISTA DE VERIFICACIÓN PARA EXCAVACIONES MENORES Y MAYORES A 1.20 mts</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Descripción del trabajo</td></tr><tr><td rowspan="2"></td><td rowspan="2" class="blue-label">Fecha de Emisión<br><input type="date"></td><td class="blue-label">Desde: Hora<br><input type="time"></td><td rowspan="2"><input type="text"></td><td class="blue-label">Ubicación/Lugar<br><input type="text"></td><td class="blue-label">Obra o Zona<br><input type="text"></td><td rowspan="2" class="blue-label">Jefe de Trabajo<br><input type="text"></td></tr><tr><td class="blue-label">Hasta: Hora<br><input type="time"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td></td><td colspan="4" rowspan="2" class="large-cell"><b>Alcance del Trabajo a desarrollarse:</b><textarea></textarea></td><td class="blue-label">Licencia Trabajo N°</td><td><input type="text"></td></tr><tr><td></td><td class="blue-label">Permiso de Trabajo General N°</td><td><input type="text"></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">EXCAVACIONES</td></tr><tr><td></td><td colspan="6"><div class="check-row"><span>Las condiciones del terreno se evaluaron antes de iniciar las tareas.</span><input type="checkbox"></div><div class="check-row"><span>Se recomienda realizar cateos previos.</span><input type="checkbox"></div><div class="check-row"><span>Se verificaron interferencias de la zona.</span><input type="checkbox"></div><div class="check-row"><span>Se proporcionan accesos y egresos seguros.</span><input type="checkbox"></div><div class="check-row"><span>Escaleras superan 1 m del borde y están fijadas.</span><input type="checkbox"></div><div class="check-row"><span>Excavación iluminada.</span><input type="checkbox"></div><div class="check-row"><span>Zona señalizada.</span><input type="checkbox"></div><div class="check-row"><span>Método mecánico.</span><input type="checkbox"></div><div class="check-row"><span>Método manual.</span><input type="checkbox"></div><div class="check-row"><span>Acopio a mínimo 2 m del borde.</span><input type="checkbox"></div><div class="check-row"><span>Topes de seguridad colocados.</span><input type="checkbox"></div><div class="check-row"><span>Trabajadores a 1,80 m con arnés y soga guía.</span><input type="checkbox"></div><div class="check-row"><span>Zona de circulación de equipos definida.</span><input type="checkbox"></div><div class="check-row"><span>Procedimiento de rescate disponible.</span><input type="checkbox"></div><div class="check-row"><span>Personal capacitado.</span><input type="checkbox"></div><div class="check-row"><span>Personal vigía.</span><input type="checkbox"></div><div class="check-row"><span>Se requiere entibamiento de zanja.</span><input type="checkbox"></div><div class="check-row"><span>Taludes conforme norma o diseño.</span><input type="checkbox"></div><div class="check-row"><span>Se requieren rampas de acceso.</span><input type="checkbox"></div></td></tr><tr><td class="section-number">3</td><td colspan="6" class="section-heading">OBSERVACIONES</td></tr><tr><td></td><td colspan="6" class="obs"><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
+    <div class="card anexo-permiso" id="anexo5" style="margin-top:16px">
+        <div class="head">
+            <div>
+                <h2>
+                    Anexo V · Excavaciones
+                </h2>
+                <div class="subtle">
+                    Lista de verificación para excavaciones menores y mayores a 1,20 m.
+                </div>
+            </div>
+            <span class="pill">
+                Anexo V
+            </span>
+        </div>
+        <div class="body">
+            <div class="sheet-wrap">
+                <table class="sheet">
+                    <tr>
+                        <td colspan="7" class="blue-title">
+                            LISTA DE VERIFICACIÓN PARA EXCAVACIONES MENORES Y MAYORES A 1.20 mts
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            1
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            Descripción del trabajo
+                        </td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">
+                        </td>
+                        <td rowspan="2" class="blue-label">
+                            Fecha de Emisión
+                            <br>
+                            <input type="date">
+                        </td>
+                        <td class="blue-label">
+                            Desde: Hora
+                            <br>
+                            <input type="time">
+                        </td>
+                        <td rowspan="2">
+                            <input type="text">
+                        </td>
+                        <td class="blue-label">
+                            Ubicación/Lugar
+                            <br>
+                            <select>
+                                @if (Model.LugaresTrabajo != null && Model.LugaresTrabajo.Any()){
+                                @foreach (var lugar in Model.LugaresTrabajo){
+                                <option value="@lugar.Id">
+                                    @lugar.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td class="blue-label">
+                            Obra o Zona
+                            <br>
+                            <select>
+                                @if (Model.Obras != null && Model.Obras.Any()){
+                                @foreach (var obra in Model.Obras){
+                                <option value="@obra.Id">
+                                    @obra.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td rowspan="2" class="blue-label">
+                            Jefe de Trabajo
+                            <br>
+                            <select>
+                                @if (Model.Supervisores != null && Model.Supervisores.Any()){
+                                @foreach (var supervisor in Model.Supervisores){
+                                <option value="@supervisor.Id">
+                                    @supervisor.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="blue-label">
+                            Hasta: Hora
+                            <br>
+                            <input type="time">
+                        </td>
+                        <td>
+                            <input type="text">
+                        </td>
+                        <td>
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="4" rowspan="2" class="large-cell">
+                            <b>
+                                Alcance del Trabajo a desarrollarse:
+                            </b>
+                            <textarea>
+                            </textarea>
+                        </td>
+                        <td class="blue-label">
+                            Licencia Trabajo N°
+                        </td>
+                        <td>
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td class="blue-label">
+                            Permiso de Trabajo General N°
+                        </td>
+                        <td>
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            2
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            EXCAVACIONES
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="6">
+                            <div class="check-row">
+                                <span>
+                                    Las condiciones del terreno se evaluaron antes de iniciar las tareas.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Se recomienda realizar cateos previos.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Se verificaron interferencias de la zona.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Se proporcionan accesos y egresos seguros.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Escaleras superan 1 m del borde y están fijadas.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Excavación iluminada.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Zona señalizada.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Método mecánico.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Método manual.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Acopio a mínimo 2 m del borde.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Topes de seguridad colocados.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Trabajadores a 1,80 m con arnés y soga guía.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Zona de circulación de equipos definida.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Procedimiento de rescate disponible.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Personal capacitado.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Personal vigía.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Se requiere entibamiento de zanja.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Taludes conforme norma o diseño.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Se requieren rampas de acceso.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            3
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            OBSERVACIONES
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="6" class="obs">
+                            <textarea>
+                            </textarea>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="toolbar" style="margin-top:14px">
+                <div class="left">
+                    <button class="btn">
+                        Guardar Anexo
+                    </button>
+                    <button class="btn secondary open-token">
+                        Firmar con Token
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <div class="card anexo-permiso" id="anexo6" style="margin-top:16px"><div class="head"><div><h2>Anexo VI · Espacios Confinados</h2><div class="subtle">Lista de verificación de espacios confinados y atmósfera explosiva.</div></div><span class="pill">Anexo VI</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="7" class="blue-title">LISTA DE VERIFICACIÓN DE ESPACIOS CONFINADOS</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Descripción del trabajo</td></tr><tr><td></td><td class="blue-label">Fecha Emisión<br><input type="date"></td><td class="blue-label">Desde Hora<br><input type="time"></td><td class="blue-label">Hasta Hora<br><input type="time"></td><td class="blue-label">Ubicación/Lugar<br><input type="text"></td><td class="blue-label">Obra o Zona<br><input type="text"></td><td class="blue-label">Jefe de Trabajo<br><input type="text"></td></tr><tr><td></td><td colspan="4" class="large-cell"><b>Alcance del Trabajo a desarrollarse:</b><textarea></textarea></td><td class="blue-label">Licencia Trabajo N°<br><input type="text"></td><td class="blue-label">Permiso General N°<br><input type="text"></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">ESPACIOS CONFINADOS</td></tr><tr><td></td><td colspan="6"><div class="check-row"><span>Condiciones del terreno evaluadas.</span><input type="checkbox"></div><div class="check-row"><span>Personal con aptitud física requerida.</span><input type="checkbox"></div><div class="check-row"><span>Se comunicó el inicio a involucrados.</span><input type="checkbox"></div><div class="check-row"><span>Inspección previa del sector.</span><input type="checkbox"></div><div class="check-row"><span>Medición de atmósfera explosiva requerida.</span><input type="checkbox"></div><div class="check-row"><span>Existe deficiencia de oxígeno.</span><input type="checkbox"></div><div class="check-row"><span>Ventilación forzada requerida.</span><input type="checkbox"></div><div class="check-row"><span>Ventilación natural.</span><input type="checkbox"></div><div class="check-row"><span>Libre de sustancias inflamables o tóxicas.</span><input type="checkbox"></div><div class="check-row"><span>Conexiones inspeccionadas por posibles fugas.</span><input type="checkbox"></div><div class="check-row"><span>Comunicación permanente.</span><input type="checkbox"></div><div class="check-row"><span>Se requiere vigía.</span><input type="checkbox"></div><div class="check-row"><span>Equipos y herramientas inspeccionados.</span><input type="checkbox"></div><div class="check-row"><span>EPP en condiciones.</span><input type="checkbox"></div><div class="check-row"><span>Riesgos eléctricos controlados.</span><input type="checkbox"></div><div class="check-row"><span>Extintor disponible.</span><input type="checkbox"></div><div class="check-row"><span>Fichas de seguridad disponibles.</span><input type="checkbox"></div><div class="check-row"><span>Equipo de respiración autónoma requerido.</span><input type="checkbox"></div><div class="check-row"><span>Señalización correspondiente.</span><input type="checkbox"></div><div class="check-row"><span>Procedimiento de rescate.</span><input type="checkbox"></div><div class="check-row"><span>Equipo de rescate acorde.</span><input type="checkbox"></div></td></tr><tr><td class="section-number">3</td><td colspan="6" class="section-heading">ATMÓSFERA EXPLOSIVA</td></tr><tr><td></td><td colspan="2">¿Se requiere medición continua? SI <input type="checkbox"> NO <input type="checkbox"><br>Equipo: <input type="text"><br>Fecha de calibración: <input type="date"></td><td colspan="4"><table class="excel-table"><tr><td>Hora</td><td>% Explosividad</td><td>% Oxígeno 19.5 a 23</td><td>Observación</td></tr><tr><td><input type="time"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td><input type="time"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td><input type="time"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr></table></td></tr><tr><td class="section-number">4</td><td colspan="6" class="section-heading">OBSERVACIONES</td></tr><tr><td></td><td colspan="6" class="obs"><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
+    <div class="card anexo-permiso" id="anexo6" style="margin-top:16px">
+        <div class="head">
+            <div>
+                <h2>
+                    Anexo VI · Espacios Confinados
+                </h2>
+                <div class="subtle">
+                    Lista de verificación de espacios confinados y atmósfera explosiva.
+                </div>
+            </div>
+            <span class="pill">
+                Anexo VI
+            </span>
+        </div>
+        <div class="body">
+            <div class="sheet-wrap">
+                <table class="sheet">
+                    <tr>
+                        <td colspan="7" class="blue-title">
+                            LISTA DE VERIFICACIÓN DE ESPACIOS CONFINADOS
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            1
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            Descripción del trabajo
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td class="blue-label">
+                            Fecha Emisión
+                            <br>
+                            <input type="date">
+                        </td>
+                        <td class="blue-label">
+                            Desde Hora
+                            <br>
+                            <input type="time">
+                        </td>
+                        <td class="blue-label">
+                            Hasta Hora
+                            <br>
+                            <input type="time">
+                        </td>
+                        <td class="blue-label">
+                            Ubicación/Lugar
+                            <br>
+                            <select>
+                                @if (Model.LugaresTrabajo != null && Model.LugaresTrabajo.Any()){
+                                @foreach (var lugar in Model.LugaresTrabajo){
+                                <option value="@lugar.Id">
+                                    @lugar.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td class="blue-label">
+                            Obra o Zona
+                            <br>
+                            <select>
+                                @if (Model.Obras != null && Model.Obras.Any()){
+                                @foreach (var obra in Model.Obras){
+                                <option value="@obra.Id">
+                                    @obra.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                        <td class="blue-label">
+                            Jefe de Trabajo
+                            <br>
+                            <select>
+                                @if (Model.Supervisores != null && Model.Supervisores.Any()){
+                                @foreach (var supervisor in Model.Supervisores){
+                                <option value="@supervisor.Id">
+                                    @supervisor.Nombre
+                                </option>
+                                }}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="4" class="large-cell">
+                            <b>
+                                Alcance del Trabajo a desarrollarse:
+                            </b>
+                            <textarea>
+                            </textarea>
+                        </td>
+                        <td class="blue-label">
+                            Licencia Trabajo N°
+                            <br>
+                            <input type="text">
+                        </td>
+                        <td class="blue-label">
+                            Permiso General N°
+                            <br>
+                            <input type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            2
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            ESPACIOS CONFINADOS
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="6">
+                            <div class="check-row">
+                                <span>
+                                    Condiciones del terreno evaluadas.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Personal con aptitud física requerida.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Se comunicó el inicio a involucrados.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Inspección previa del sector.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Medición de atmósfera explosiva requerida.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Existe deficiencia de oxígeno.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Ventilación forzada requerida.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Ventilación natural.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Libre de sustancias inflamables o tóxicas.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Conexiones inspeccionadas por posibles fugas.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Comunicación permanente.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Se requiere vigía.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Equipos y herramientas inspeccionados.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    EPP en condiciones.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Riesgos eléctricos controlados.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Extintor disponible.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Fichas de seguridad disponibles.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Equipo de respiración autónoma requerido.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Señalización correspondiente.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Procedimiento de rescate.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="check-row">
+                                <span>
+                                    Equipo de rescate acorde.
+                                </span>
+                                <input type="checkbox">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            3
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            ATMÓSFERA EXPLOSIVA
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="2">
+                            ¿Se requiere medición continua? SI
+                            <input type="checkbox">
+                            NO
+                            <input type="checkbox">
+                            <br>
+                            Equipo:
+                            <input type="text">
+                            <br>
+                            Fecha de calibración:
+                            <input type="date">
+                        </td>
+                        <td colspan="4">
+                            <table class="excel-table">
+                                <tr>
+                                    <td>
+                                        Hora
+                                    </td>
+                                    <td>
+                                        % Explosividad
+                                    </td>
+                                    <td>
+                                        % Oxígeno 19.5 a 23
+                                    </td>
+                                    <td>
+                                        Observación
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input type="time">
+                                    </td>
+                                    <td>
+                                        <input type="text">
+                                    </td>
+                                    <td>
+                                        <input type="text">
+                                    </td>
+                                    <td>
+                                        <input type="text">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input type="time">
+                                    </td>
+                                    <td>
+                                        <input type="text">
+                                    </td>
+                                    <td>
+                                        <input type="text">
+                                    </td>
+                                    <td>
+                                        <input type="text">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input type="time">
+                                    </td>
+                                    <td>
+                                        <input type="text">
+                                    </td>
+                                    <td>
+                                        <input type="text">
+                                    </td>
+                                    <td>
+                                        <input type="text">
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="section-number">
+                            4
+                        </td>
+                        <td colspan="6" class="section-heading">
+                            OBSERVACIONES
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td colspan="6" class="obs">
+                            <textarea>
+                            </textarea>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="toolbar" style="margin-top:14px">
+                <div class="left">
+                    <button class="btn">
+                        Guardar Anexo
+                    </button>
+                    <button class="btn secondary open-token">
+                        Firmar con Token
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
 
 </section>

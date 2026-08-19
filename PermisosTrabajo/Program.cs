@@ -16,6 +16,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<IObraService, ObraService>();
 builder.Services.AddScoped<IContratistaService, ContratistaService>();
 builder.Services.AddScoped<ILugarTrabajoService, LugarTrabajoService>();
+builder.Services.AddScoped<ISupervisorService, SupervisorService>();
 builder.Services.AddScoped<ITareaService, TareaService>();
 builder.Services.AddScoped<IPermisoTrabajoService, PermisoTrabajoService>();
 

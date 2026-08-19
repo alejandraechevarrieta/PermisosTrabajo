@@ -1,6 +1,6 @@
 namespace PermisosTrabajo.Models;
 
-public class AnexoESOCategorias
+public class PermisoESOCategorias
 {
     public int Id { get; set; }
 

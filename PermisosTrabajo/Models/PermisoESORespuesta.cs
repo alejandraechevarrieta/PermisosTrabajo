@@ -1,6 +1,6 @@
 namespace PermisosTrabajo.Models;
 
-public class AnexoESORespuesta
+public class PermisoESORespuesta
 {
     public int Id { get; set; }
 
@@ -9,5 +9,4 @@ public class AnexoESORespuesta
     public int ItemCategoriaEsoId { get; set; }
 
     public bool Valor { get; set; }
-    
 }

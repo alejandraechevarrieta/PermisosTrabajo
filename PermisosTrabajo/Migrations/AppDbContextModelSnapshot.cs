@@ -22,7 +22,7 @@ namespace PermisosTrabajo.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("PermisosTrabajo.Models.AnexoESOCategorias", b =>
+            modelBuilder.Entity("PermisosTrabajo.Models.PermisoESOCategorias", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -42,10 +42,10 @@ namespace PermisosTrabajo.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("AnexoESOCategorias");
+                    b.ToTable("PermisoESOCategorias");
                 });
 
-            modelBuilder.Entity("PermisosTrabajo.Models.AnexoESOItem", b =>
+            modelBuilder.Entity("PermisosTrabajo.Models.PermisoESOItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -65,7 +65,7 @@ namespace PermisosTrabajo.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("AnexoESOItems");
+                    b.ToTable("PermisoESOItems");
                 });
 
             modelBuilder.Entity("PermisosTrabajo.Models.Contratista", b =>
@@ -85,7 +85,7 @@ namespace PermisosTrabajo.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Contratistas");
+                    b.ToTable("GralContratista");
                 });
 
             modelBuilder.Entity("PermisosTrabajo.Models.LugarTrabajo", b =>
@@ -105,7 +105,7 @@ namespace PermisosTrabajo.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("LugaresTrabajo");
+                    b.ToTable("GralLugarTrabajo");
                 });
 
             modelBuilder.Entity("PermisosTrabajo.Models.Obra", b =>
@@ -125,7 +125,7 @@ namespace PermisosTrabajo.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Obras");
+                    b.ToTable("GralObra");
                 });
 
             modelBuilder.Entity("PermisosTrabajo.Models.PermisoTrabajo", b =>
@@ -210,7 +210,7 @@ namespace PermisosTrabajo.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Riesgos");
+                    b.ToTable("GralRiesgo");
                 });
 
             modelBuilder.Entity("PermisosTrabajo.Models.Sector", b =>
@@ -230,7 +230,27 @@ namespace PermisosTrabajo.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Sectores");
+                    b.ToTable("GralSector");
+                });
+
+            modelBuilder.Entity("PermisosTrabajo.Models.Supervisor", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("GralSupervisor");
                 });
 
             modelBuilder.Entity("PermisosTrabajo.Models.Tarea", b =>

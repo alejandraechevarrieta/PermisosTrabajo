@@ -17,12 +17,25 @@ public class AppDbContext : DbContext
     public DbSet<Contratista> Contratistas { get; set; }
     public DbSet<LugarTrabajo> LugaresTrabajo { get; set; }
     public DbSet<Riesgo> Riesgos { get; set; }
-    public DbSet<AnexoESOCategorias> AnexoESOCategorias { get; set; }
-    public DbSet<AnexoESOItem> AnexoESOItems { get; set; }
+    public DbSet<Supervisor> Supervisores { get; set; }
+    public DbSet<PermisoESOCategorias> PermisoESOCategorias { get; set; }
+    public DbSet<PermisoESOItem> PermisoESOItems { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // Tablas generales (catálogos) con prefijo "Gral"
+        modelBuilder.Entity<Obra>().ToTable("GralObra");
+        modelBuilder.Entity<Sector>().ToTable("GralSector");
+        modelBuilder.Entity<Contratista>().ToTable("GralContratista");
+        modelBuilder.Entity<LugarTrabajo>().ToTable("GralLugarTrabajo");
+        modelBuilder.Entity<Riesgo>().ToTable("GralRiesgo");
+        modelBuilder.Entity<Supervisor>().ToTable("GralSupervisor");
+
+        // Tablas del Anexo ESO del Permiso de Trabajo
+        modelBuilder.Entity<PermisoESOCategorias>().ToTable("PermisoESOCategorias");
+        modelBuilder.Entity<PermisoESOItem>().ToTable("PermisoESOItems");
     }
 
     public async Task SeedDataAsync()

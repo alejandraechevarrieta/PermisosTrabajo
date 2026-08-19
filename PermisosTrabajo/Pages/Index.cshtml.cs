@@ -15,22 +15,25 @@ namespace PermisosTrabajo.Pages
         private readonly IObraService _obraService;
         private readonly IContratistaService _contratistaService;
         private readonly ILugarTrabajoService _lugarTrabajoService;
+        private readonly ISupervisorService _supervisorService;
         private readonly AppDbContext _dbContext;
 
         public List<PermisoTrabajoViewModel> Permisos { get; set; } = new();
         public List<TareaListadoDto> Tareas { get; set; } = new();
-        public List<AnexoESOCategoriaConItems> CategoriasESO { get; set; } = new();
+        public List<PermisoESOCategoriaConItems> CategoriasESO { get; set; } = new();
         public List<Obra> Obras { get; set; } = new();
         public List<Contratista> Contratistas { get; set; } = new();
         public List<LugarTrabajo> LugaresTrabajo { get; set; } = new();
+        public List<Supervisor> Supervisores { get; set; } = new();
 
-        public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, IObraService obraService, IContratistaService contratistaService, ILugarTrabajoService lugarTrabajoService, AppDbContext dbContext)
+        public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, IObraService obraService, IContratistaService contratistaService, ILugarTrabajoService lugarTrabajoService, ISupervisorService supervisorService, AppDbContext dbContext)
         {
             _permisoTrabajoService = permisoTrabajoService;
             _tareaService = tareaService;
             _obraService = obraService;
             _contratistaService = contratistaService;
             _lugarTrabajoService = lugarTrabajoService;
+            _supervisorService = supervisorService;
             _dbContext = dbContext;
         }
 
@@ -47,6 +50,9 @@ namespace PermisosTrabajo.Pages
 
             // Obtener lugares de trabajo activos
             LugaresTrabajo = await _lugarTrabajoService.ObtenerLugaresActivosAsync();
+
+            // Obtener supervisores activos
+            Supervisores = await _supervisorService.ObtenerSupervisoresActivosAsync();
 
             // Obtener permisos de trabajo
             var permisosTrabajo = await _permisoTrabajoService.ObtenerTodosAsync();
@@ -76,19 +82,19 @@ namespace PermisosTrabajo.Pages
             Tareas = await _tareaService.ObtenerTodasAsync();
 
             // Obtener categor�as ESO con sus �tems ordenados
-            var categoriasConItems = await _dbContext.AnexoESOCategorias
+            var categoriasConItems = await _dbContext.PermisoESOCategorias
                 .AsNoTracking()
                 .Where(c => c.Orden > 0)
                 .OrderBy(c => c.Orden)
                 .ToListAsync();
 
-            var todosLosItems = await _dbContext.AnexoESOItems
+            var todosLosItems = await _dbContext.PermisoESOItems
                 .AsNoTracking()
                 .OrderBy(i => i.Orden)
                 .ToListAsync();
 
             CategoriasESO = categoriasConItems
-                .Select(c => new AnexoESOCategoriaConItems
+                .Select(c => new PermisoESOCategoriaConItems
                 {
                     Id = c.Id,
                     Nombre = c.Nombre,
@@ -118,12 +124,12 @@ namespace PermisosTrabajo.Pages
         public DateTime Fecha { get; set; }
     }
 
-    public class AnexoESOCategoriaConItems
+    public class PermisoESOCategoriaConItems
     {
         public int Id { get; set; }
         public string Nombre { get; set; } = "";
         public string? Icono { get; set; }
         public int Orden { get; set; }
-        public List<AnexoESOItem> Items { get; set; } = new();
+        public List<PermisoESOItem> Items { get; set; } = new();
     }
 }

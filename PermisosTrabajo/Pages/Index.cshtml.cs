@@ -12,16 +12,22 @@ namespace PermisosTrabajo.Pages
     {
         private readonly IPermisoTrabajoService _permisoTrabajoService;
         private readonly ITareaService _tareaService;
+        private readonly IObraService _obraService;
+        private readonly IContratistaService _contratistaService;
         private readonly AppDbContext _dbContext;
 
         public List<PermisoTrabajoViewModel> Permisos { get; set; } = new();
         public List<TareaListadoDto> Tareas { get; set; } = new();
         public List<AnexoESOCategoriaConItems> CategoriasESO { get; set; } = new();
+        public List<Obra> Obras { get; set; } = new();
+        public List<Contratista> Contratistas { get; set; } = new();
 
-        public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, AppDbContext dbContext)
+        public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, IObraService obraService, IContratistaService contratistaService, AppDbContext dbContext)
         {
             _permisoTrabajoService = permisoTrabajoService;
             _tareaService = tareaService;
+            _obraService = obraService;
+            _contratistaService = contratistaService;
             _dbContext = dbContext;
         }
 
@@ -29,6 +35,12 @@ namespace PermisosTrabajo.Pages
         {
             // Sembrar datos iniciales si es necesario
             await _dbContext.SeedDataAsync();
+
+            // Obtener obras activas
+            Obras = await _obraService.ObtenerObrasActivasAsync();
+
+            // Obtener contratistas activos
+            Contratistas = await _contratistaService.ObtenerContratistasActivosAsync();
 
             // Obtener permisos de trabajo
             var permisosTrabajo = await _permisoTrabajoService.ObtenerTodosAsync();

@@ -34,6 +34,10 @@ namespace PermisosTrabajo.Pages
         public List<GralChecklistItem> AnexoIITrabajoAltura { get; set; } = new();
         public List<GralChecklistItem> AnexoIIAndamios { get; set; } = new();
         public List<GralChecklistItem> AnexoIIPlataforma { get; set; } = new();
+        public List<GralChecklistItem> AnexoIIIItems { get; set; } = new();
+        public List<GralChecklistItem> AnexoIVItems { get; set; } = new();
+        public List<GralChecklistItem> AnexoVItems { get; set; } = new();
+        public List<GralChecklistItem> AnexoVIItems { get; set; } = new();
 
         public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, IObraService obraService, IContratistaService contratistaService, ILugarTrabajoService lugarTrabajoService, ISupervisorService supervisorService, IGralTipoTrabajoService tipoTrabajoService, IGralEquipoEstadoService equipoEstadoService, AppDbContext dbContext)
         {
@@ -115,6 +119,10 @@ namespace PermisosTrabajo.Pages
             var grupoEso = grupos.FirstOrDefault(g => g.Nombre == "ESO");
             var grupoAnexoI = grupos.FirstOrDefault(g => g.Nombre == "Anexo I - Bloqueo y Etiquetado de Energías");
             var grupoAnexoII = grupos.FirstOrDefault(g => g.Nombre == "Anexo II - Trabajo en Altura");
+            var grupoAnexoIII = grupos.FirstOrDefault(g => g.Nombre == "Anexo III - Izaje");
+            var grupoAnexoIV = grupos.FirstOrDefault(g => g.Nombre == "Anexo IV - Trabajos con Tensión");
+            var grupoAnexoV = grupos.FirstOrDefault(g => g.Nombre == "Anexo V - Excavaciones");
+            var grupoAnexoVI = grupos.FirstOrDefault(g => g.Nombre == "Anexo VI - Espacios Confinados");
 
             CategoriasESO = ObtenerCategoriasConItems(grupoEso?.Id, categorias, items);
 
@@ -130,6 +138,25 @@ namespace PermisosTrabajo.Pages
             AnexoIITrabajoAltura = CategoriasAnexoII.FirstOrDefault(c => c.Nombre == "Trabajo en Altura")?.Items ?? new List<GralChecklistItem>();
             AnexoIIAndamios = CategoriasAnexoII.FirstOrDefault(c => c.Nombre == "Andamios")?.Items ?? new List<GralChecklistItem>();
             AnexoIIPlataforma = CategoriasAnexoII.FirstOrDefault(c => c.Nombre == "Plataforma de Trabajo")?.Items ?? new List<GralChecklistItem>();
+
+            // Anexos III a VI: cada uno tiene una sola categoría de checklist, aplanada en una lista de ítems
+            AnexoIIIItems = ObtenerPrimeraCategoriaAplanada(grupoAnexoIII?.Id, categorias, items);
+            AnexoIVItems = ObtenerPrimeraCategoriaAplanada(grupoAnexoIV?.Id, categorias, items);
+            AnexoVItems = ObtenerPrimeraCategoriaAplanada(grupoAnexoV?.Id, categorias, items);
+            AnexoVIItems = ObtenerPrimeraCategoriaAplanada(grupoAnexoVI?.Id, categorias, items);
+        }
+
+        private static List<GralChecklistItem> ObtenerPrimeraCategoriaAplanada(int? grupoId, List<GralChecklistCategoria> categorias, List<GralChecklistItem> items)
+        {
+            if (grupoId == null)
+            {
+                return new List<GralChecklistItem>();
+            }
+
+            var categoria = categorias.FirstOrDefault(c => c.GrupoId == grupoId);
+            return categoria != null
+                ? items.Where(i => i.CategoriaId == categoria.Id).OrderBy(i => i.Orden).ToList()
+                : new List<GralChecklistItem>();
         }
 
         private static List<ChecklistCategoriaConItems> ObtenerCategoriasConItems(int? grupoId, List<GralChecklistCategoria> categorias, List<GralChecklistItem> items)

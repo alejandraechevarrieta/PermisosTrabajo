@@ -787,72 +787,14 @@
                         <td>
                         </td>
                         <td colspan="6">
+                            @foreach (var item in Model.AnexoIIIItems){
                             <div class="check-row">
                                 <span>
-                                    Se cuenta con plan de izaje carga superior 4000 kg.
+                                    @item.Descripcion
                                 </span>
-                                <input type="checkbox">
+                                <input type="checkbox" value="@item.Id">
                             </div>
-                            <div class="check-row">
-                                <span>
-                                    Condiciones climáticas seguras para la operación.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Se realizó control del equipo con evidencia.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Personal mínimo disponible: operador, señalero, eslingador.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Zona de maniobra libre de obstáculos y señalizada.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Zona libre de interferencias eléctricas.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    ATS presente y conocido por involucrados.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Certificaciones disponibles en sitio.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Tabla y capacidad de carga visible.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Estabilizadores extendidos y con apoyo.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Prueba de funcionamiento realizada.
-                                </span>
-                                <input type="checkbox">
-                            </div>
+                            }
                         </td>
                     </tr>
                     <tr>
@@ -1272,80 +1214,24 @@
                         <td>
                         </td>
                         <td colspan="4">
+                            @foreach (var item in Model.AnexoIVItems.Take(6)){
                             <div class="check-row">
                                 <span>
-                                    Se realizó ATS.
+                                    @item.Descripcion
                                 </span>
-                                <input type="checkbox">
+                                <input type="checkbox" value="@item.Id">
                             </div>
-                            <div class="check-row">
-                                <span>
-                                    ATS presente en el lugar.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Condiciones atmosféricas permiten TcT.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Distancias seguras conocidas.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Área delimitada y carteles colocados.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Procedimiento y equipo de rescate disponible.
-                                </span>
-                                <input type="checkbox">
-                            </div>
+                            }
                         </td>
                         <td colspan="3">
+                            @foreach (var item in Model.AnexoIVItems.Skip(6)){
                             <div class="check-row">
                                 <span>
-                                    Inspección visual realizada.
+                                    @item.Descripcion
                                 </span>
-                                <input type="checkbox">
+                                <input type="checkbox" value="@item.Id">
                             </div>
-                            <div class="check-row">
-                                <span>
-                                    EPP adecuados y controlados.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Herramientas certificadas.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Casco, calzado, protección ocular/facial.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Mangas/guantes dieléctricos.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Arnés y comunicación.
-                                </span>
-                                <input type="checkbox">
-                            </div>
+                            }
                         </td>
                     </tr>
                     <tr>
@@ -1578,120 +1464,14 @@
                         <td>
                         </td>
                         <td colspan="6">
+                            @foreach (var item in Model.AnexoVItems){
                             <div class="check-row">
                                 <span>
-                                    Las condiciones del terreno se evaluaron antes de iniciar las tareas.
+                                    @item.Descripcion
                                 </span>
-                                <input type="checkbox">
+                                <input type="checkbox" value="@item.Id">
                             </div>
-                            <div class="check-row">
-                                <span>
-                                    Se recomienda realizar cateos previos.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Se verificaron interferencias de la zona.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Se proporcionan accesos y egresos seguros.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Escaleras superan 1 m del borde y están fijadas.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Excavación iluminada.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Zona señalizada.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Método mecánico.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Método manual.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Acopio a mínimo 2 m del borde.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Topes de seguridad colocados.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Trabajadores a 1,80 m con arnés y soga guía.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Zona de circulación de equipos definida.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Procedimiento de rescate disponible.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Personal capacitado.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Personal vigía.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Se requiere entibamiento de zanja.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Taludes conforme norma o diseño.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Se requieren rampas de acceso.
-                                </span>
-                                <input type="checkbox">
-                            </div>
+                            }
                         </td>
                     </tr>
                     <tr>
@@ -1843,132 +1623,14 @@
                         <td>
                         </td>
                         <td colspan="6">
+                            @foreach (var item in Model.AnexoVIItems){
                             <div class="check-row">
                                 <span>
-                                    Condiciones del terreno evaluadas.
+                                    @item.Descripcion
                                 </span>
-                                <input type="checkbox">
+                                <input type="checkbox" value="@item.Id">
                             </div>
-                            <div class="check-row">
-                                <span>
-                                    Personal con aptitud física requerida.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Se comunicó el inicio a involucrados.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Inspección previa del sector.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Medición de atmósfera explosiva requerida.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Existe deficiencia de oxígeno.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Ventilación forzada requerida.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Ventilación natural.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Libre de sustancias inflamables o tóxicas.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Conexiones inspeccionadas por posibles fugas.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Comunicación permanente.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Se requiere vigía.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Equipos y herramientas inspeccionados.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    EPP en condiciones.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Riesgos eléctricos controlados.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Extintor disponible.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Fichas de seguridad disponibles.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Equipo de respiración autónoma requerido.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Señalización correspondiente.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Procedimiento de rescate.
-                                </span>
-                                <input type="checkbox">
-                            </div>
-                            <div class="check-row">
-                                <span>
-                                    Equipo de rescate acorde.
-                                </span>
-                                <input type="checkbox">
-                            </div>
+                            }
                         </td>
                     </tr>
                     <tr>

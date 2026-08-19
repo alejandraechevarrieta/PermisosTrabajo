@@ -20,6 +20,9 @@ public class AppDbContext : DbContext
     public DbSet<Supervisor> Supervisores { get; set; }
     public DbSet<PermisoESOCategorias> PermisoESOCategorias { get; set; }
     public DbSet<PermisoESOItem> PermisoESOItems { get; set; }
+    public DbSet<GralTipoTrabajo> GralTipoTrabajo { get; set; }
+    public DbSet<GralEquipoEstado> GralEquipoEstado { get; set; }
+    public DbSet<GralEquipoCondicionEntrega> GralEquipoCondicionEntrega { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -16,6 +16,9 @@ namespace PermisosTrabajo.Pages
         private readonly IContratistaService _contratistaService;
         private readonly ILugarTrabajoService _lugarTrabajoService;
         private readonly ISupervisorService _supervisorService;
+        private readonly IGralTipoTrabajoService _tipoTrabajoService;
+        private readonly IGralEquipoEstadoService _equipoEstadoService;
+        private readonly IGralEquipoCondicionEntregaService _condicionEntregaService;
         private readonly AppDbContext _dbContext;
 
         public List<PermisoTrabajoViewModel> Permisos { get; set; } = new();
@@ -25,8 +28,11 @@ namespace PermisosTrabajo.Pages
         public List<Contratista> Contratistas { get; set; } = new();
         public List<LugarTrabajo> LugaresTrabajo { get; set; } = new();
         public List<Supervisor> Supervisores { get; set; } = new();
+        public List<GralTipoTrabajo> TiposTrabajo { get; set; } = new();
+        public List<GralEquipoEstado> EstadosEquipo { get; set; } = new();
+        public List<GralEquipoCondicionEntrega> CondicionesEntrega { get; set; } = new();
 
-        public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, IObraService obraService, IContratistaService contratistaService, ILugarTrabajoService lugarTrabajoService, ISupervisorService supervisorService, AppDbContext dbContext)
+        public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, IObraService obraService, IContratistaService contratistaService, ILugarTrabajoService lugarTrabajoService, ISupervisorService supervisorService, IGralTipoTrabajoService tipoTrabajoService, IGralEquipoEstadoService equipoEstadoService, IGralEquipoCondicionEntregaService condicionEntregaService, AppDbContext dbContext)
         {
             _permisoTrabajoService = permisoTrabajoService;
             _tareaService = tareaService;
@@ -34,6 +40,9 @@ namespace PermisosTrabajo.Pages
             _contratistaService = contratistaService;
             _lugarTrabajoService = lugarTrabajoService;
             _supervisorService = supervisorService;
+            _tipoTrabajoService = tipoTrabajoService;
+            _equipoEstadoService = equipoEstadoService;
+            _condicionEntregaService = condicionEntregaService;
             _dbContext = dbContext;
         }
 
@@ -53,6 +62,11 @@ namespace PermisosTrabajo.Pages
 
             // Obtener supervisores activos
             Supervisores = await _supervisorService.ObtenerSupervisoresActivosAsync();
+
+            // Obtener catálogos del Anexo I
+            TiposTrabajo = await _tipoTrabajoService.ObtenerTiposTrabajoActivosAsync();
+            EstadosEquipo = await _equipoEstadoService.ObtenerEstadosActivosAsync();
+            CondicionesEntrega = await _condicionEntregaService.ObtenerCondicionesActivasAsync();
 
             // Obtener permisos de trabajo
             var permisosTrabajo = await _permisoTrabajoService.ObtenerTodosAsync();

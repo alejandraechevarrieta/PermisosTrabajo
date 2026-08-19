@@ -637,8 +637,9 @@
             /* CONTROL ANEXOS  */
             .anexos-control {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 25px;
+    gap: 10px 14px;
     margin: 15px 0 20px 30px;
 }
 
@@ -647,4 +648,9 @@
     align-items: center;
     gap: 6px;
     white-space: nowrap;
+    background: #f4f6f8;
+    border: 1px solid #d8dee3;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
 }

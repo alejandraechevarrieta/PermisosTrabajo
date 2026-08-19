@@ -149,7 +149,7 @@
                    class="anexo-check"
                    data-anexo="anexo1"
                    checked>
-            Anexo I
+            Anexo I · Bloqueo y Etiquetado de Energías
         </label>
 
         <label>
@@ -157,7 +157,7 @@
                    class="anexo-check"
                    data-anexo="anexo2"
                    checked>
-            Anexo II
+            Anexo II · Trabajo en Altura
         </label>
 
         <label>
@@ -165,7 +165,7 @@
                    class="anexo-check"
                    data-anexo="anexo3"
                    checked>
-            Anexo III
+            Anexo III · Izaje
         </label>
 
         <label>
@@ -173,7 +173,7 @@
                    class="anexo-check"
                    data-anexo="anexo4"
                    checked>
-            Anexo IV
+            Anexo IV · Trabajos con Tensión
         </label>
 
         <label>
@@ -181,7 +181,7 @@
                    class="anexo-check"
                    data-anexo="anexo5"
                    checked>
-            Anexo V
+            Anexo V · Excavaciones
         </label>
 
         <label>
@@ -189,11 +189,11 @@
                    class="anexo-check"
                    data-anexo="anexo6"
                    checked>
-            Anexo VI
+            Anexo VI · Espacios Confinados
         </label>
     </div>
 
-    <div class="card anexo-permiso" id="anexo1" style="margin-top:16px"><div class="head"><div><h2>Anexo I · Bloqueo y Etiquetado de Energías</h2><div class="subtle">Solicitud de autorización, entrega, recepción y normalización.</div></div><span class="pill">Anexo I</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="7" class="blue-title">GESTIÓN DE PERMISO DE TRABAJO - ANEXO I BLOQUEO Y ETIQUETADO DE ENERGÍAS</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Solicitud de autorización de trabajos especiales</td></tr><tr><td></td><td class="blue-label">Tipo de trabajo</td><td><select>@if (Model.TiposTrabajo != null && Model.TiposTrabajo.Any()){@foreach (var tipo in Model.TiposTrabajo){<option value="@tipo.Id">@tipo.Nombre</option>}}</select></td><td class="blue-label">Estado del equipo</td><td><select>@if (Model.EstadosEquipo != null && Model.EstadosEquipo.Any()){@foreach (var estado in Model.EstadosEquipo){<option value="@estado.Id">@estado.Nombre</option>}}</select></td><td class="blue-label">Solicitado para el día</td><td><input type="date"></td></tr><tr><td></td><td class="blue-label">Lugar de trabajo</td><td colspan="3"><input type="text"></td><td class="blue-label">Horario</td><td><input type="text"></td></tr><tr><td></td><td colspan="6"><b>Automatismos a deshabilitar:</b><br><textarea>DAD / DAG / PRB / Automatismos según corresponda.</textarea></td></tr><tr><td></td><td class="blue-label">Análisis de riesgo</td><td>Con Riesgo <input type="checkbox"> Sin Riesgo <input type="checkbox"></td><td colspan="4"><b>Descripción del riesgo:</b><br><textarea></textarea></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">Condiciones de entrega de equipos</td></tr><tr><td></td><td colspan="6"><div class="grid grid-3">@if (Model.CondicionesEntrega != null && Model.CondicionesEntrega.Any()){@foreach (var condicion in Model.CondicionesEntrega){<label>@condicion.Descripcion <input type="checkbox" value="@condicion.Id"></label>}}</div></td></tr><tr><td></td><td class="blue-label">Licencia CTR N°</td><td><input type="text"></td><td class="blue-label">Fecha inicio</td><td><input type="date"></td><td class="blue-label">Hora inicio</td><td><input type="time"></td></tr><tr><td></td><td colspan="3">Responsable de Maniobras: <input type="text"></td><td colspan="3">Responsable de Trabajo: <input type="text"></td></tr><tr><td class="section-number">3</td><td colspan="6" class="section-heading">Finalización</td></tr><tr><td></td><td class="blue-label">Fecha finalización</td><td><input type="date"></td><td class="blue-label">Hora finalización</td><td><input type="time"></td><td colspan="2">Tierras adicionales retiradas <input type="checkbox"></td></tr><tr><td></td><td colspan="6" class="obs"><b>Observaciones:</b><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
+    <div class="card anexo-permiso" id="anexo1" style="margin-top:16px"><div class="head"><div><h2>Anexo I · Bloqueo y Etiquetado de Energías</h2><div class="subtle">Solicitud de autorización, entrega, recepción y normalización.</div></div><span class="pill">Anexo I</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><tr><td colspan="7" class="blue-title">GESTIÓN DE PERMISO DE TRABAJO - ANEXO I BLOQUEO Y ETIQUETADO DE ENERGÍAS</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Solicitud de autorización de trabajos especiales</td></tr><tr><td></td><td class="blue-label">Tipo de trabajo</td><td><select>@if (Model.TiposTrabajo != null && Model.TiposTrabajo.Any()){@foreach (var tipo in Model.TiposTrabajo){<option value="@tipo.Id">@tipo.Nombre</option>}}</select></td><td class="blue-label">Estado del equipo</td><td><select>@if (Model.EstadosEquipo != null && Model.EstadosEquipo.Any()){@foreach (var estado in Model.EstadosEquipo){<option value="@estado.Id">@estado.Nombre</option>}}</select></td><td class="blue-label">Solicitado para el día</td><td><input type="date"></td></tr><tr><td></td><td class="blue-label">Lugar de trabajo</td><td colspan="3"><select>@if (Model.LugaresTrabajo != null && Model.LugaresTrabajo.Any()){@foreach (var lugar in Model.LugaresTrabajo){<option value="@lugar.Id">@lugar.Nombre</option>}}</select></td><td class="blue-label">Horario</td><td><input type="text"></td></tr><tr><td></td><td colspan="6"><b>Automatismos a deshabilitar:</b><br><textarea placeholder="DAD / DAG / PRB / Automatismos según corresponda."></textarea></td></tr><tr><td></td><td class="blue-label">Análisis de riesgo</td><td>Con Riesgo <input type="checkbox"> Sin Riesgo <input type="checkbox"></td><td colspan="4"><b>Descripción del riesgo:</b><br><textarea></textarea></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">Condiciones de entrega de equipos</td></tr><tr><td></td><td colspan="6"><div class="grid grid-3">@if (Model.CondicionesEntrega != null && Model.CondicionesEntrega.Any()){@foreach (var condicion in Model.CondicionesEntrega){<label>@condicion.Descripcion <input type="checkbox" value="@condicion.Id"></label>}}</div></td></tr><tr><td></td><td class="blue-label">Licencia CTR N°</td><td><input type="text"></td><td class="blue-label">Fecha inicio</td><td><input type="date"></td><td class="blue-label">Hora inicio</td><td><input type="time"></td></tr><tr><td></td><td colspan="3">Responsable de Maniobras: <input type="text"></td><td colspan="3">Responsable de Trabajo: <input type="text"></td></tr><tr><td class="section-number">3</td><td colspan="6" class="section-heading">Finalización</td></tr><tr><td></td><td class="blue-label">Fecha finalización</td><td><input type="date"></td><td class="blue-label">Hora finalización</td><td><input type="time"></td><td colspan="2">Tierras adicionales retiradas <input type="checkbox"></td></tr><tr><td></td><td colspan="6" class="obs"><b>Observaciones:</b><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div></div></div></div>
 
     <div class="card anexo-permiso" id="anexo2" style="margin-top:16px"><div class="head"><div><h2>Anexo II · Trabajo en Altura</h2><div class="subtle">Lista de verificación para trabajos que superen los 2 metros de altura.</div></div><span class="pill">Anexo II</span></div><div class="body"><div class="sheet-wrap"><table class="sheet"><colgroup><col style="width:24px"><col style="width:125px"><col style="width:125px"><col style="width:120px"><col style="width:205px"><col style="width:295px"><col style="width:225px"></colgroup><tr><td colspan="7" class="blue-title">LISTA DE VERIFICACIÓN DE TRABAJO EN ALTURA</td></tr><tr><td colspan="7" class="blue-subtitle">SE APLICA PARA TRABAJOS QUE SUPEREN LOS 2 METROS DE ALTURA</td></tr><tr><td colspan="7" class="blue-subtitle">ESTE ANEXO ES VÁLIDO SOLAMENTE PARA EL DÍA QUE SE EFECTÚA EL TRABAJO</td></tr><tr><td class="section-number">1</td><td colspan="6" class="section-heading">Descripción del trabajo</td></tr><tr><td rowspan="2"></td><td rowspan="2" class="blue-label">Fecha de Emisión<br><input type="date"></td><td class="blue-label">Desde: Hora<br><input type="time"></td><td rowspan="2"><input type="text"></td><td class="blue-label">Ubicación/Lugar de trabajo<br><input type="text"></td><td class="blue-label">Obra o Zona<br><input type="text"></td><td rowspan="2" class="blue-label">Jefe de Trabajo<br><input type="text"></td></tr><tr><td class="blue-label">Hasta: Hora<br><input type="time"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td></td><td colspan="4" rowspan="2" class="large-cell"><b>Alcance del Trabajo a desarrollarse:</b><br><textarea></textarea></td><td class="blue-label">Licencia Trabajo N°</td><td><input type="text"></td></tr><tr><td></td><td class="blue-label">Permiso de Trabajo General N°</td><td><input type="text"></td></tr><tr><td class="section-number">2</td><td colspan="6" class="section-heading">TRABAJO EN ALTURA</td></tr><tr><td></td><td colspan="3">@foreach (var item in Model.AnexoIITrabajoAltura.Take(3)){<div class="check-row"><span>@item.Descripcion</span><input type="checkbox" value="@item.Id"></div>}</td><td colspan="3">@foreach (var item in Model.AnexoIITrabajoAltura.Skip(3)){<div class="check-row"><span>@item.Descripcion</span><input type="checkbox" value="@item.Id"></div>}</td></tr><tr><td class="section-number">3</td><td colspan="3" class="section-heading">ANDAMIOS</td><td colspan="3" class="section-heading">PLATAFORMA DE TRABAJO</td></tr><tr><td></td><td colspan="3">@foreach (var item in Model.AnexoIIAndamios){<div class="check-row"><span>@item.Descripcion</span><input type="checkbox" value="@item.Id"></div>}</td><td colspan="3">@foreach (var item in Model.AnexoIIPlataforma){<div class="check-row"><span>@item.Descripcion</span><input type="checkbox" value="@item.Id"></div>}</td></tr><tr><td class="section-number">4</td><td colspan="6" class="section-heading">OBSERVACIONES</td></tr><tr><td></td><td colspan="6" class="obs"><textarea></textarea></td></tr></table></div><div class="toolbar" style="margin-top:14px"><div class="left"><button class="btn">Guardar Anexo</button><button class="btn secondary open-token">Firmar con Token</button></div><div class="right"><button class="btn soft" onclick="window.print()">Imprimir / PDF</button></div></div></div></div>
 

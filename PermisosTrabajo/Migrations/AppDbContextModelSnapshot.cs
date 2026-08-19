@@ -88,6 +88,26 @@ namespace PermisosTrabajo.Migrations
                     b.ToTable("Contratistas");
                 });
 
+            modelBuilder.Entity("PermisosTrabajo.Models.LugarTrabajo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LugaresTrabajo");
+                });
+
             modelBuilder.Entity("PermisosTrabajo.Models.Obra", b =>
                 {
                     b.Property<int>("Id")

@@ -14,6 +14,7 @@ namespace PermisosTrabajo.Pages
         private readonly ITareaService _tareaService;
         private readonly IObraService _obraService;
         private readonly IContratistaService _contratistaService;
+        private readonly ILugarTrabajoService _lugarTrabajoService;
         private readonly AppDbContext _dbContext;
 
         public List<PermisoTrabajoViewModel> Permisos { get; set; } = new();
@@ -21,13 +22,15 @@ namespace PermisosTrabajo.Pages
         public List<AnexoESOCategoriaConItems> CategoriasESO { get; set; } = new();
         public List<Obra> Obras { get; set; } = new();
         public List<Contratista> Contratistas { get; set; } = new();
+        public List<LugarTrabajo> LugaresTrabajo { get; set; } = new();
 
-        public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, IObraService obraService, IContratistaService contratistaService, AppDbContext dbContext)
+        public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, IObraService obraService, IContratistaService contratistaService, ILugarTrabajoService lugarTrabajoService, AppDbContext dbContext)
         {
             _permisoTrabajoService = permisoTrabajoService;
             _tareaService = tareaService;
             _obraService = obraService;
             _contratistaService = contratistaService;
+            _lugarTrabajoService = lugarTrabajoService;
             _dbContext = dbContext;
         }
 
@@ -41,6 +44,9 @@ namespace PermisosTrabajo.Pages
 
             // Obtener contratistas activos
             Contratistas = await _contratistaService.ObtenerContratistasActivosAsync();
+
+            // Obtener lugares de trabajo activos
+            LugaresTrabajo = await _lugarTrabajoService.ObtenerLugaresActivosAsync();
 
             // Obtener permisos de trabajo
             var permisosTrabajo = await _permisoTrabajoService.ObtenerTodosAsync();
@@ -69,7 +75,7 @@ namespace PermisosTrabajo.Pages
             // Obtener tareas planificadas
             Tareas = await _tareaService.ObtenerTodasAsync();
 
-            // Obtener categorías ESO con sus ítems ordenados
+            // Obtener categorï¿½as ESO con sus ï¿½tems ordenados
             var categoriasConItems = await _dbContext.AnexoESOCategorias
                 .AsNoTracking()
                 .Where(c => c.Orden > 0)

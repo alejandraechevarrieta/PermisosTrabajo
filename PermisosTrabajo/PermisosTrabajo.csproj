@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+	<UserSecretsId>PermisosTrabajo-Development</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -12,6 +13,14 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Archivos obsoletos movidos a carpetas _to_delete: se excluyen de la compilación
+         porque el SDK de .NET incluye por defecto todos los .cs del árbol del proyecto. -->
+    <Compile Remove="**\_to_delete\**\*.cs" />
+    <Content Remove="**\_to_delete\**\*" />
+    <None Remove="**\_to_delete\**\*" />
   </ItemGroup>
 
 </Project>

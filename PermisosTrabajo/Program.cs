@@ -19,7 +19,6 @@ builder.Services.AddScoped<ILugarTrabajoService, LugarTrabajoService>();
 builder.Services.AddScoped<ISupervisorService, SupervisorService>();
 builder.Services.AddScoped<IGralTipoTrabajoService, GralTipoTrabajoService>();
 builder.Services.AddScoped<IGralEquipoEstadoService, GralEquipoEstadoService>();
-builder.Services.AddScoped<IGralEquipoCondicionEntregaService, GralEquipoCondicionEntregaService>();
 builder.Services.AddScoped<ITareaService, TareaService>();
 builder.Services.AddScoped<IPermisoTrabajoService, PermisoTrabajoService>();
 

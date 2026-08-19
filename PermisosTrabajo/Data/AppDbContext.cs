@@ -18,11 +18,12 @@ public class AppDbContext : DbContext
     public DbSet<LugarTrabajo> LugaresTrabajo { get; set; }
     public DbSet<Riesgo> Riesgos { get; set; }
     public DbSet<Supervisor> Supervisores { get; set; }
-    public DbSet<PermisoESOCategorias> PermisoESOCategorias { get; set; }
-    public DbSet<PermisoESOItem> PermisoESOItems { get; set; }
     public DbSet<GralTipoTrabajo> GralTipoTrabajo { get; set; }
     public DbSet<GralEquipoEstado> GralEquipoEstado { get; set; }
-    public DbSet<GralEquipoCondicionEntrega> GralEquipoCondicionEntrega { get; set; }
+    public DbSet<GralChecklistGrupo> GralChecklistGrupo { get; set; }
+    public DbSet<GralChecklistCategoria> GralChecklistCategoria { get; set; }
+    public DbSet<GralChecklistItem> GralChecklistItem { get; set; }
+    public DbSet<PermisoChecklistRespuesta> PermisoChecklistRespuesta { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -35,10 +36,6 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<LugarTrabajo>().ToTable("GralLugarTrabajo");
         modelBuilder.Entity<Riesgo>().ToTable("GralRiesgo");
         modelBuilder.Entity<Supervisor>().ToTable("GralSupervisor");
-
-        // Tablas del Anexo ESO del Permiso de Trabajo
-        modelBuilder.Entity<PermisoESOCategorias>().ToTable("PermisoESOCategorias");
-        modelBuilder.Entity<PermisoESOItem>().ToTable("PermisoESOItems");
     }
 
     public async Task SeedDataAsync()

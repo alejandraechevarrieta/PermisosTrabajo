@@ -18,21 +18,24 @@ namespace PermisosTrabajo.Pages
         private readonly ISupervisorService _supervisorService;
         private readonly IGralTipoTrabajoService _tipoTrabajoService;
         private readonly IGralEquipoEstadoService _equipoEstadoService;
-        private readonly IGralEquipoCondicionEntregaService _condicionEntregaService;
         private readonly AppDbContext _dbContext;
 
         public List<PermisoTrabajoViewModel> Permisos { get; set; } = new();
         public List<TareaListadoDto> Tareas { get; set; } = new();
-        public List<PermisoESOCategoriaConItems> CategoriasESO { get; set; } = new();
+        public List<ChecklistCategoriaConItems> CategoriasESO { get; set; } = new();
         public List<Obra> Obras { get; set; } = new();
         public List<Contratista> Contratistas { get; set; } = new();
         public List<LugarTrabajo> LugaresTrabajo { get; set; } = new();
         public List<Supervisor> Supervisores { get; set; } = new();
         public List<GralTipoTrabajo> TiposTrabajo { get; set; } = new();
         public List<GralEquipoEstado> EstadosEquipo { get; set; } = new();
-        public List<GralEquipoCondicionEntrega> CondicionesEntrega { get; set; } = new();
+        public List<GralChecklistItem> CondicionesEntrega { get; set; } = new();
+        public List<ChecklistCategoriaConItems> CategoriasAnexoII { get; set; } = new();
+        public List<GralChecklistItem> AnexoIITrabajoAltura { get; set; } = new();
+        public List<GralChecklistItem> AnexoIIAndamios { get; set; } = new();
+        public List<GralChecklistItem> AnexoIIPlataforma { get; set; } = new();
 
-        public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, IObraService obraService, IContratistaService contratistaService, ILugarTrabajoService lugarTrabajoService, ISupervisorService supervisorService, IGralTipoTrabajoService tipoTrabajoService, IGralEquipoEstadoService equipoEstadoService, IGralEquipoCondicionEntregaService condicionEntregaService, AppDbContext dbContext)
+        public IndexModel(IPermisoTrabajoService permisoTrabajoService, ITareaService tareaService, IObraService obraService, IContratistaService contratistaService, ILugarTrabajoService lugarTrabajoService, ISupervisorService supervisorService, IGralTipoTrabajoService tipoTrabajoService, IGralEquipoEstadoService equipoEstadoService, AppDbContext dbContext)
         {
             _permisoTrabajoService = permisoTrabajoService;
             _tareaService = tareaService;
@@ -42,7 +45,6 @@ namespace PermisosTrabajo.Pages
             _supervisorService = supervisorService;
             _tipoTrabajoService = tipoTrabajoService;
             _equipoEstadoService = equipoEstadoService;
-            _condicionEntregaService = condicionEntregaService;
             _dbContext = dbContext;
         }
 
@@ -66,7 +68,6 @@ namespace PermisosTrabajo.Pages
             // Obtener catálogos del Anexo I
             TiposTrabajo = await _tipoTrabajoService.ObtenerTiposTrabajoActivosAsync();
             EstadosEquipo = await _equipoEstadoService.ObtenerEstadosActivosAsync();
-            CondicionesEntrega = await _condicionEntregaService.ObtenerCondicionesActivasAsync();
 
             // Obtener permisos de trabajo
             var permisosTrabajo = await _permisoTrabajoService.ObtenerTodosAsync();
@@ -95,27 +96,61 @@ namespace PermisosTrabajo.Pages
             // Obtener tareas planificadas
             Tareas = await _tareaService.ObtenerTodasAsync();
 
-            // Obtener categor�as ESO con sus �tems ordenados
-            var categoriasConItems = await _dbContext.PermisoESOCategorias
+            // Obtener el checklist genérico completo (grupos, categorías e ítems)
+            var grupos = await _dbContext.GralChecklistGrupo
                 .AsNoTracking()
-                .Where(c => c.Orden > 0)
+                .ToListAsync();
+
+            var categorias = await _dbContext.GralChecklistCategoria
+                .AsNoTracking()
+                .Where(c => c.Orden > 0 || c.Orden == 0)
                 .OrderBy(c => c.Orden)
                 .ToListAsync();
 
-            var todosLosItems = await _dbContext.PermisoESOItems
+            var items = await _dbContext.GralChecklistItem
                 .AsNoTracking()
                 .OrderBy(i => i.Orden)
                 .ToListAsync();
 
-            CategoriasESO = categoriasConItems
-                .Select(c => new PermisoESOCategoriaConItems
+            var grupoEso = grupos.FirstOrDefault(g => g.Nombre == "ESO");
+            var grupoAnexoI = grupos.FirstOrDefault(g => g.Nombre == "Anexo I - Bloqueo y Etiquetado de Energías");
+            var grupoAnexoII = grupos.FirstOrDefault(g => g.Nombre == "Anexo II - Trabajo en Altura");
+
+            CategoriasESO = ObtenerCategoriasConItems(grupoEso?.Id, categorias, items);
+
+            // Anexo I: una sola categoría ("Condiciones de entrega de equipos") aplanada en una lista de ítems
+            var categoriaCondiciones = categorias.FirstOrDefault(c => grupoAnexoI != null && c.GrupoId == grupoAnexoI.Id);
+            CondicionesEntrega = categoriaCondiciones != null
+                ? items.Where(i => i.CategoriaId == categoriaCondiciones.Id).OrderBy(i => i.Orden).ToList()
+                : new List<GralChecklistItem>();
+
+            CategoriasAnexoII = ObtenerCategoriasConItems(grupoAnexoII?.Id, categorias, items);
+
+            // Listas planas por categoría, para simplificar el markup de Anexo II
+            AnexoIITrabajoAltura = CategoriasAnexoII.FirstOrDefault(c => c.Nombre == "Trabajo en Altura")?.Items ?? new List<GralChecklistItem>();
+            AnexoIIAndamios = CategoriasAnexoII.FirstOrDefault(c => c.Nombre == "Andamios")?.Items ?? new List<GralChecklistItem>();
+            AnexoIIPlataforma = CategoriasAnexoII.FirstOrDefault(c => c.Nombre == "Plataforma de Trabajo")?.Items ?? new List<GralChecklistItem>();
+        }
+
+        private static List<ChecklistCategoriaConItems> ObtenerCategoriasConItems(int? grupoId, List<GralChecklistCategoria> categorias, List<GralChecklistItem> items)
+        {
+            if (grupoId == null)
+            {
+                return new List<ChecklistCategoriaConItems>();
+            }
+
+            return categorias
+                .Where(c => c.GrupoId == grupoId)
+                .OrderBy(c => c.Orden)
+                .Select(c => new ChecklistCategoriaConItems
                 {
                     Id = c.Id,
                     Nombre = c.Nombre,
                     Icono = c.Icono,
                     Orden = c.Orden,
-                    Items = todosLosItems
-                        .Where(i => i.CategoriaEsoId == c.Id)
+                    Items = items
+                        .Where(i => i.CategoriaId == c.Id)
+                        .OrderBy(i => i.Orden)
                         .ToList()
                 })
                 .ToList();
@@ -138,12 +173,12 @@ namespace PermisosTrabajo.Pages
         public DateTime Fecha { get; set; }
     }
 
-    public class PermisoESOCategoriaConItems
+    public class ChecklistCategoriaConItems
     {
         public int Id { get; set; }
         public string Nombre { get; set; } = "";
         public string? Icono { get; set; }
         public int Orden { get; set; }
-        public List<PermisoESOItem> Items { get; set; } = new();
+        public List<GralChecklistItem> Items { get; set; } = new();
     }
 }

@@ -286,9 +286,14 @@
                             <b>
                                 Automatismos a deshabilitar:
                             </b>
-                            <br>
-                            <textarea placeholder="DAD / DAG / PRB / Automatismos según corresponda.">
-                            </textarea>
+                            <div class="grid grid-3">
+                                @foreach (var item in Model.AutomatismosAnexoI){
+                                <label>
+                                    @item.Descripcion
+                                    <input type="checkbox" value="@item.Id">
+                                </label>
+                                }
+                            </div>
                         </td>
                     </tr>
                     <tr>

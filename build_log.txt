@@ -1,0 +1,26 @@
+  Determinando los proyectos que se van a restaurar...
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Azure.Identity" 1.10.3 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-m5vv-6r4h-3vj9
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Azure.Identity" 1.10.3 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-wvxc-855f-jvrv
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Microsoft.Identity.Client" 4.56.0 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-m5vv-6r4h-3vj9
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1901: El paquete "Microsoft.Identity.Client" 4.56.0 tiene una vulnerabilidad de gravedad baja conocida, https://github.com/advisories/GHSA-x674-v45j-fwxw
+  Todos los proyectos están actualizados para la restauración.
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Azure.Identity" 1.10.3 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-m5vv-6r4h-3vj9
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Azure.Identity" 1.10.3 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-wvxc-855f-jvrv
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Microsoft.Identity.Client" 4.56.0 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-m5vv-6r4h-3vj9
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1901: El paquete "Microsoft.Identity.Client" 4.56.0 tiene una vulnerabilidad de gravedad baja conocida, https://github.com/advisories/GHSA-x674-v45j-fwxw
+  PermisosTrabajo -> C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\bin\Debug\net10.0\PermisosTrabajo.dll
+
+Compilación correcta.
+
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Azure.Identity" 1.10.3 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-m5vv-6r4h-3vj9
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Azure.Identity" 1.10.3 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-wvxc-855f-jvrv
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Microsoft.Identity.Client" 4.56.0 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-m5vv-6r4h-3vj9
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1901: El paquete "Microsoft.Identity.Client" 4.56.0 tiene una vulnerabilidad de gravedad baja conocida, https://github.com/advisories/GHSA-x674-v45j-fwxw
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Azure.Identity" 1.10.3 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-m5vv-6r4h-3vj9
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Azure.Identity" 1.10.3 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-wvxc-855f-jvrv
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1902: El paquete "Microsoft.Identity.Client" 4.56.0 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-m5vv-6r4h-3vj9
+C:\Users\marti\OneDrive\Escritorio\PermisosTrabajo\PermisosTrabajo\PermisosTrabajo.csproj : warning NU1901: El paquete "Microsoft.Identity.Client" 4.56.0 tiene una vulnerabilidad de gravedad baja conocida, https://github.com/advisories/GHSA-x674-v45j-fwxw
+    8 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:04.47

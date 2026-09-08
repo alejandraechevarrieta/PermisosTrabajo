@@ -1,0 +1,47 @@
+Build started...
+Build succeeded.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [MigrationId], [ProductVersion]
+      FROM [__EFMigrationsHistory]
+      ORDER BY [MigrationId];
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260819190000_AgregarAutomatismosAnexoI'.
+Applying migration '20260819190000_AgregarAutomatismosAnexoI'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+                      DECLARE @grupoId INT;
+                      DECLARE @categoriaId INT;
+      
+                      SELECT @grupoId = Id FROM GralChecklistGrupo WHERE Nombre = N'Anexo I - Bloqueo y Etiquetado de Energías';
+      
+                      INSERT INTO GralChecklistCategoria (GrupoId, Nombre, Icono, Orden) VALUES (@grupoId, N'Automatismos a deshabilitar', NULL, 2);
+                      SET @categoriaId = SCOPE_IDENTITY();
+      
+                      INSERT INTO GralChecklistItem (CategoriaId, Descripcion, Orden) VALUES
+                          (@categoriaId, N'DAG Luján de Cuyo-Cacheuta', 1),
+                          (@categoriaId, N'DAG SUR', 2),
+                          (@categoriaId, N'DAG Interna Nihuil', 3),
+                          (@categoriaId, N'DAD Cruz de Piedra', 4),
+                          (@categoriaId, N'DAD San Juan', 5),
+                          (@categoriaId, N'PRB Cruz de Piedra', 6),
+                          (@categoriaId, N'PRB San Juan', 7),
+                          (@categoriaId, N'ISLA YPF Luján de Cuyo', 8);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+      VALUES (N'20260819190000_AgregarAutomatismosAnexoI', N'8.0.10');
+Done.

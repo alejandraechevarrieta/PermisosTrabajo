@@ -30,6 +30,7 @@ namespace PermisosTrabajo.Pages
         public List<GralTipoTrabajo> TiposTrabajo { get; set; } = new();
         public List<GralEquipoEstado> EstadosEquipo { get; set; } = new();
         public List<GralChecklistItem> CondicionesEntrega { get; set; } = new();
+        public List<GralChecklistItem> AutomatismosAnexoI { get; set; } = new();
         public List<ChecklistCategoriaConItems> CategoriasAnexoII { get; set; } = new();
         public List<GralChecklistItem> AnexoIITrabajoAltura { get; set; } = new();
         public List<GralChecklistItem> AnexoIIAndamios { get; set; } = new();
@@ -126,10 +127,18 @@ namespace PermisosTrabajo.Pages
 
             CategoriasESO = ObtenerCategoriasConItems(grupoEso?.Id, categorias, items);
 
-            // Anexo I: una sola categoría ("Condiciones de entrega de equipos") aplanada en una lista de ítems
-            var categoriaCondiciones = categorias.FirstOrDefault(c => grupoAnexoI != null && c.GrupoId == grupoAnexoI.Id);
+            // Anexo I tiene dos categorías propias: "Condiciones de entrega de equipos" y "Automatismos a deshabilitar",
+            // cada una aplanada en su propia lista de ítems.
+            var categoriasAnexoI = categorias.Where(c => grupoAnexoI != null && c.GrupoId == grupoAnexoI.Id).ToList();
+
+            var categoriaCondiciones = categoriasAnexoI.FirstOrDefault(c => c.Nombre == "Condiciones de entrega de equipos");
             CondicionesEntrega = categoriaCondiciones != null
                 ? items.Where(i => i.CategoriaId == categoriaCondiciones.Id).OrderBy(i => i.Orden).ToList()
+                : new List<GralChecklistItem>();
+
+            var categoriaAutomatismos = categoriasAnexoI.FirstOrDefault(c => c.Nombre == "Automatismos a deshabilitar");
+            AutomatismosAnexoI = categoriaAutomatismos != null
+                ? items.Where(i => i.CategoriaId == categoriaAutomatismos.Id).OrderBy(i => i.Orden).ToList()
                 : new List<GralChecklistItem>();
 
             CategoriasAnexoII = ObtenerCategoriasConItems(grupoAnexoII?.Id, categorias, items);
